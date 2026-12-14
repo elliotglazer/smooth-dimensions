@@ -50,7 +50,9 @@ OpenAI Codex wrote the manuscript and the computation code. The manuscript and c
 
 ## Contributions
 
-We welcome improvements, corrections and independent checks by issue or pull request. We read submissions by hand for now. Automated review by two model families is in development and is inactive here. We can’t promise a review date or a paid review.
+The main goal of this repository is to push the frontier: to settle the smooth Poincaré conjecture in dimensions where it is still open. Above 300, our survey of the literature through dimension 1000 (as of 14 December 2026) found no published, preprint or announced proof in these 19 dimensions: **332, 350, 358, 388, 408, 428, 480, 510, 564, 580, 708, 734, 772, 792, 852, 864, 908, 960 and 996**. A further 13 have only a preprint (366, 432, 504, 888, 912, 936, 944) or an announcement (448, 496, 638, 784, 798, 880), and a complete written proof of any of those is also welcome, with credit to the earlier work. If we have missed a result, please tell us.
+
+We also welcome improvements, corrections and independent checks by issue or pull request. We read submissions by hand for now. Automated review by two model families is in development and is inactive here. We can’t promise a review date or a paid review.
 
 For a correction, point to the exact passage or calculation and explain what fails. For a new result, state the claim precisely and give a complete proof. Include the code, inputs and instructions needed to replay any computations. Cite the published results you rely on with theorem or page numbers, and identify earlier announcements and preprints about the same case. We credit those results and claim no priority over them. Please say whether and how you used AI.
 
