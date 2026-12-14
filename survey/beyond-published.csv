@@ -1,0 +1,33 @@
+﻿n,tier,status,source,witness,locator,link,published,preprints,announcements,mod192,mod144,initial_141,notes
+332,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,140,44,1,Adding the degrees of two permanent cycles does not establish their product.
+350,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,158,62,1,
+358,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,166,70,1,
+366,2,Preprint available,HKX,"p=2, β_64/8","§7.3, pp. 46 and 53, last three rows",https://arxiv.org/pdf/2611.08406v1#page=53,,HKX,,174,78,1,
+388,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,4,100,1,
+408,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,24,120,1,
+428,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,44,140,1,
+432,2,Preprint available,CD2,"p=2, row 48, k=2","Thm. A and Table 1 (AN filtration ≥ 6), p. 3",https://arxiv.org/pdf/2506.20507v3#page=3,,CD2,,48,0,1,"See Survey.md on the obsolete period-eight maps in Mahowald 1981, Thm. 1.5."
+448,3,"Announced, no preprint",LMX,"p=2, sphere stem 64 + 192 × 2","Hou–Kong–Xu §7.3, pp. 45–46, first nine rows, and [LMX] p. 61",https://arxiv.org/pdf/2611.08406v1#page=46,,,LMX,64,16,1,
+480,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,96,48,1,"See Survey.md on the obsolete period-eight maps in Mahowald 1981, Thm. 1.5."
+496,3,"Announced, no preprint",LMX,"p=2, sphere stem 112 + 192 × 2","Hou–Kong–Xu §7.3, pp. 45–46, first nine rows, and [LMX] p. 61",https://arxiv.org/pdf/2611.08406v1#page=46,,,LMX,112,64,1,
+504,2,Preprint available,CD2,"p=2, row 120, k=2","Thm. A and Table 1 (AN filtration ≥ 6), p. 3",https://arxiv.org/pdf/2506.20507v3#page=3,,CD2 BQ,,120,72,1,
+510,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,126,78,1,
+564,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,180,132,1,
+580,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,4,4,1,
+638,3,"Announced, no preprint",LMX,"p=2, sphere stem 62 + 192 × 3","Hou–Kong–Xu §7.3, pp. 45–46, first nine rows, and [LMX] p. 61",https://arxiv.org/pdf/2611.08406v1#page=46,,,LMX,62,62,1,
+708,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,132,132,1,
+734,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,158,14,1,
+772,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,4,52,1,
+784,3,"Announced, no preprint",LMX,"p=2, sphere stem 16 + 192 × 4","Hou–Kong–Xu §7.3, pp. 45–46, first nine rows, and [LMX] p. 61",https://arxiv.org/pdf/2611.08406v1#page=46,,,LMX,16,64,1,
+792,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,24,72,1,
+798,3,"Announced, no preprint",LMX,"p=2, sphere stem 30 + 192 × 4","Hou–Kong–Xu §7.3, pp. 45–46, first nine rows, and [LMX] p. 61",https://arxiv.org/pdf/2611.08406v1#page=46,,,LMX,30,78,1,
+852,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,84,132,1,
+864,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,96,0,1,"See Survey.md on the obsolete period-eight maps in Mahowald 1981, Thm. 1.5."
+880,3,"Announced, no preprint",LMX,"p=2, sphere stem 112 + 192 × 4","Hou–Kong–Xu §7.3, pp. 45–46, first nine rows, and [LMX] p. 61",https://arxiv.org/pdf/2611.08406v1#page=46,,,LMX,112,16,1,
+888,2,Preprint available,CD2,"p=2, row 120, k=4","Thm. A and Table 1 (AN filtration ≥ 6), p. 3",https://arxiv.org/pdf/2506.20507v3#page=3,,CD2 BQ,,120,24,1,
+908,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,140,44,1,
+912,2,Preprint available,CD2,"p=2, row 144, k=4","Cor. B, p. 3",https://arxiv.org/pdf/2506.20507v3#page=3,,CD2,,144,48,1,"See Survey.md on the obsolete period-eight maps in Mahowald 1981, Thm. 1.5."
+936,2,Preprint available,CD2,"p=2, row 168, k=4","Cor. B, p. 3",https://arxiv.org/pdf/2506.20507v3#page=3,,CD2,,168,72,1,
+944,2,Preprint available,HKX,"p=2, β_160/7","§7.3, pp. 46 and 53, last three rows",https://arxiv.org/pdf/2611.08406v1#page=53,,HKX,,176,80,1,
+960,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,0,96,1,"See Survey.md on the obsolete period-eight maps in Mahowald 1981, Thm. 1.5."
+996,4,No claim found,Search,No matching valid public claim located,See search log and exclusions,Survey.md#search-log,,,,36,132,1,
