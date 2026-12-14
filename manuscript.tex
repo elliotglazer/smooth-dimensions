@@ -1,0 +1,2295 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1.15in,right=1.15in,top=1.12in,bottom=1.04in,
+  headheight=16pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{17,45,64}
+\definecolor{link}{RGB}{0,89,116}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Exotic spheres in dimensions 204, 216 and 284},
+  pdfsubject={Smooth structures on spheres between dimensions 140 and 300},
+  pdfauthor={OpenAI Codex}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\makeatletter
+\def\ps@note{\def\@oddhead{\IfFileExists{running.pdf}%
+ {\includegraphics[width=\textwidth]{running.pdf}}%
+ {\scriptsize\sffamily\color{ink}STABLE HOMOTOPY\hfil OPENAI CODEX\quad/\quad DECEMBER 2026}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\hfil{\small\thepage}\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.045}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\tmf}{\mathrm{tmf}}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+   {-3.15ex \@plus -1ex \@minus -.2ex}%
+   {1.35ex \@plus.2ex}%
+   {\normalfont\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+   {-2.75ex \@plus -1ex \@minus -.2ex}%
+   {1.1ex \@plus .2ex}%
+   {\normalfont\normalsize\bfseries\color{ink}}}
+\makeatother
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=4500
+\widowpenalty=4500
+\displaywidowpenalty=10000
+\interfootnotelinepenalty=10000
+
+
+\begin{document}
+\lefthyphenmin=2\relax \righthyphenmin=3\relax
+
+\noindent{\LARGE\bfseries\color{ink} Exotic spheres in dimensions 204, 216 and 284}\par
+\medskip
+\noindent{\large The smooth Poincar\'e question from dimension 140 through 300}\par
+\bigskip
+\noindent\textbf{Abstract.}
+We construct a stable class in stem 204 by retaining a cell in a
+quadratic construction at the prime two. At three, a product of
+filtration-two classes gives a class in stem 216. A system of linear
+consequences of the first possible Adams--Novikov differential
+detects a class in stem 284. In each case we check that the class
+gives an exotic sphere. We also give a dimension-by-dimension
+account of the interval from 140 through 300. Together with
+published results in lower dimensions this leaves precisely
+$5,6,12,56,61$ as the dimensions from 5 to 300 in which the sphere
+has a unique smooth structure up to diffeomorphism.
+
+\section{Results and conventions}
+
+An exotic $n$-sphere is a closed smooth manifold homotopy equivalent
+to $S^n$ and not diffeomorphic to $S^n$. All dimensions in our
+theorems are in the high-dimensional range. Our question is existence,
+with no count of the possible smooth structures.
+
+\begin{theorem}\label{thm:main}
+There are exotic spheres in dimensions $204$, $216$ and $284$.
+Their groups of homotopy spheres have nonzero $2$-, $3$- and
+$3$-primary parts, respectively.
+\end{theorem}
+
+\begin{theorem}\label{thm:range}
+For every integer $n$ with $140\le n\le 300$ there is an exotic
+$n$-sphere.
+\end{theorem}
+
+The three constructions in Theorem~\ref{thm:main} are independent
+of the other dimensions. We give the rest of the range explicitly
+to make clear which conclusions follow from earlier theorems.
+The lower range and the odd-dimensional question are discussed in
+\cite[p.~2767]{BMQ}. No result on the four-dimensional question
+is needed or claimed here.
+
+\paragraph{Context.}
+The interval combines periodic families with sporadic examples.
+See the tentative tables of \cite{BHHM} and the later work
+\cite{BMQ,CD,CDpre,HKX}. Lin, Wang and Xu announced the cases
+$140$, $166$ and $188$ \cite{WangSlides}. In their study of
+complex projective spaces, Hou, Kong and Xu \cite[\S7.3]{HKX}
+list sphere families reaching stems $176$, $208$ and $280$.
+They describe a construction for $176$ and credit Li, Ma and Xu
+for the Adams--Novikov names in the rows reaching $208$ and $280$.
+See also the
+\href{https://meetings.ams.org/math/fall2026w/meetingapp.cgi/Paper/69844}{November
+2026 announcement by Ma of joint work with Li and Xu}
+on even-dimensional exotic spheres.
+
+For $204$ the second-page monomial $h_1x_{76,6}h_7$ already
+appears in the \href{https://doi.org/10.5281/zenodo.14875701}{Lin--Wang--Xu
+data}, version v126.3.cw49, line 11879 of
+\texttt{S0\_AdamsE2\_ss.csv} counting the header. Section~2 gives
+a survival argument. For $216$ the two factors in degrees $106$
+and $110$ appear separately in \cite[Table~1, Proposition~8.3]{HKX}.
+Section~4 tests their product. We use these references for context.
+The proofs do not assume the announcements, preprints or computational
+archive. We make no priority claim.
+
+\paragraph{From stable stems to smooth structures.}
+Write $\pi_n^S$ for the stable stem, $\Theta_n$ for the group of
+oriented smooth homotopy spheres, and $J_n:\pi_n SO\to\pi_n^S$
+for the stable $J$-homomorphism. For even $n\ge 8$ the
+Kervaire--Milnor theorem \cite[Theorem~1.5]{IWX} identifies
+$\Theta_n$ with the cokernel of $J_n$ when $4\mid n$,
+and with the kernel of the Kervaire invariant from that cokernel
+to $\mathbb Z/2$ when $n\equiv2\bmod4$. Indeed their subgroup
+$\Theta_n^{\mathrm{bp}}$ is zero in even dimensions.
+The exotic-sphere criterion in these conventions is also stated in
+\cite[p.~2767]{BMQ}. An unoriented diffeomorphism with the standard
+sphere would give an oriented one after composition if necessary
+with a reflection, so a nonzero class suffices.
+
+Positive stable stems are finite \cite[Theorems~1.1.4 and~1.1.8]{R}.
+Localization and completion at a prime thus give the same primary
+part there. By Bott periodicity \cite[Theorem~1.1.11]{R}, the source
+of $J_n$ has order at most two for even $n$, and vanishes for
+$n\equiv4\bmod 8$. In particular any nonzero odd-primary class
+in positive even degree at least eight gives an exotic sphere.
+At two we check the image of $J$ separately whenever necessary.
+The only $2\bmod 4$ case for which we use a two-primary class
+in our constructions is $158$. The Kervaire invariant there
+vanishes by Browder's dimension restriction \cite[p.~2]{HHR},
+since $160$ is not a power of two.
+
+\paragraph{Reading the calculations.}
+In a spectral sequence $(n,s)$ means stem and filtration, so the
+internal degree is $t=n+s$. A differential $d_r$ lowers the stem by
+one and raises filtration by $r$. We distinguish the classical mod-two
+Adams spectral sequence from the Brown--Peterson Adams--Novikov
+spectral sequence, specifying the prime each time. In either case
+$E(n,s)$ denotes the second page in the indicated context. The
+class in dimension 204 is detected in Adams filtration eight.
+The classes for 216 and 284 are detected in Adams--Novikov
+filtrations four and eight.
+
+\paragraph{Sphere products.}
+For both spectral sequences we use \cite[Ch.~IV, Theorem~4.4,
+Corollary~4.5 and p.~110]{BMMS}. Take the two sources to be
+spheres and the two targets to be the sphere with its product,
+working locally for $BP$. The representing spectra $H\mathbb F_2$
+and $BP$ are commutative unital rings in the stable category
+with flat cooperations (for $BP$ see
+\cite[Theorems~4.1.12, 4.1.18--19]{R}).
+Both are listed under Condition~3.6 on p.~105 of \cite{BMMS}.
+Source homology is free of rank one. The K\"unneth maps for
+the unit identify the second-page pairing with the Ext cup
+product, and the pairing induces the product at the abutment.
+The derivation sign for a left factor is $(-1)^{t-s}$ in
+internal degree $t$ and filtration $s$
+\cite[pp.~93--94, 102, 110]{BMMS}. It is $(-1)^s$ for $BP$.
+We treat the separate periodic tower in Section~\ref{sec:240}
+directly.
+
+The finite algebra is part of the argument. Section~\ref{sec:bpres}
+constructs a small resolution over the integral Brown--Peterson
+Hopf algebroid. Section~\ref{sec:204_ext} gives a separate filtered
+resolution over the dual Steenrod algebra. Run
+\texttt{python3 check/run.py} to reproduce both calculations.
+All input data for the two resolutions are generated from the
+coproduct formulas. In particular, the computation of the high
+Adams groups in the 204 argument does not import a chart of
+differentials.
+
+\section{A quadratic construction in stem 204}
+\label{sec:204}
+
+Write \(E(n,s)=\operatorname{Ext}_{\mathcal A_*}^{s,n+s}
+(\mathbb F_2,\mathbb F_2)\) for the classical mod \(2\) Adams
+\(E_2\)-term of the sphere, in stem \(n\) and Adams filtration \(s\).
+Here \(\mathcal A_*\) is the dual Steenrod algebra and Ext is
+computed in graded right comodules, equivalently over the Steenrod
+algebra in each finite internal degree.
+Use \(h_j\in E(2^j-1,1)\) and let \(x=x_{76,6}\) be the unique nonzero
+element of \(E(76,6)\) by Lemma~\ref{lem:204_ext}.
+
+\begin{theorem}\label{thm:204}
+The class \(w=h_7h_1x\) is nonzero on
+\(E_\infty(204,8)\). In particular \((\pi_{204}^S)_{(2)}\ne 0\).
+\end{theorem}
+
+We apply the quadratic construction to an extension of
+\(\theta_5\) across the mod \(2\) Moore spectrum.
+In the inductive construction of Kervaire classes, the bottom cell
+records the obstruction \(\theta_5^2\).
+We retain this cell and attach one more cell to it by degree two.
+We will lift a map from the \(204\)-sphere to the resulting complex.
+Its obstruction lies in the \(79\)-stem, where divisibility by two
+can be checked.
+
+\subsection{Conventions and comparison}
+We use the mod \(2\) synthetic category, with the indexing of
+\cite[\S7.1]{BX}. Work in modules over \(R=\nu_{\rm syn}(S^\wedge_2)\),
+the synthetic analogue of the \(2\)-complete sphere.
+It is a commutative algebra by lax symmetric monoidality of \(\nu_{\rm syn}\).
+Put \(R^{n,s}=\Sigma^{n,s}R\), write
+\(\pi_{n,s}Y=[R^{n,s},Y]_R\), and use \(\Sigma=\Sigma^{1,-1}\)
+for categorical suspension. The class \(\lambda\) has degree \((0,-1)\).
+Realization, denoted by a subscript \({\rm cl}\), inverts \(\lambda\).
+It is symmetric monoidal and carries \(R\) to \(S^\wedge_2\).
+We suppress shifts on composites and use \(\pi_n\) for the
+\(2\)-complete stable stem. In positive degrees this equals the
+\(2\)-primary stable stem.
+
+We record the precise synthetic comparison we use.
+In \cite[Remarks 9.5--9.6, Theorem 9.12, Corollary 9.13]{BHS},
+the second grading is our \(n+s\), and the parameter denoted there
+by \(\tau\) is our \(\lambda\).
+The synthetic spheres are compact, so the kernel of realization on a
+bigraded homotopy group consists of elements killed by finite powers
+of \(\lambda\). Indeed localization is the telescope of multiplication
+by \(\lambda\), with the grading shifts understood. For \(R\)-modules
+this calculation uses the free module adjunction.
+Write \(D=R/\lambda\). The unit map \(S\to S^\wedge_2\) is a mod \(2\)
+homology equivalence. Thus \(D\) agrees with the quotient of the
+synthetic unit by \(\lambda\) and \(\pi_{n,s}D=E(n,s)\), with its
+usual multiplication. We call base change to \(D\) reduction.
+Write
+\[
+ \rho:\pi_{n,s}R\longrightarrow E(n,s),\qquad
+ \partial:E(n+1,s-2)\longrightarrow\pi_{n,s}R
+\]
+for reduction and the connecting map of the cofiber sequence.
+We also use \(\rho\) for the reduction of a map of \(R\)-modules.
+Thus \(\ker\lambda=\operatorname{im}\partial\) and
+\(\ker\rho=\operatorname{im}\lambda\).
+In particular
+\begin{equation}\label{eq:204inj}
+ E(n+1,g)=0\ \text{for }g\le s-2
+ \quad\Longrightarrow\quad
+ \pi_{n,s}R\longrightarrow\pi_n\ \text{is injective}.
+\end{equation}
+Indeed every downward step by \(\lambda\) is then injective.
+
+The hypotheses of \cite[Theorem 9.19, Corollaries 9.20--9.21]{BHS}
+hold here. By \cite[Theorem 6.6]{Bou} the connective \(2\)-complete
+sphere is \(H\mathbb F_2\)-nilpotent complete and the Adams spectral
+sequence converges strongly. Take \(E=H\mathbb F_2\), \(X=S^0\) and
+\(Y=S^\wedge_2\) in that theorem. Its complete convergence is
+precisely the pair of isomorphisms of \cite[(6.1)--(6.2)]{Bou}. The required boundedness of \(2\)-torsion holds
+separately in each stem by finiteness of the positive stable stems.
+Consequently the image of \(\pi_{n,s}R\to\pi_n\) is exactly
+\(F^s\pi_n\), the \(s\)-th Adams filtration subgroup.
+Every \(E_\infty\) detector lifts to \(\pi_{n,s}R\), and one may
+specify the element of \(\pi_n\) it detects. Conversely the reduction
+of any synthetic class supports no nonzero outgoing Adams differential.
+A permanent cycle in this sense may still be hit, as in
+\cite[Theorem~9.19(3a)]{BHS}. If the reduction survives nontrivially
+to \(E_\infty\), it detects the realization.
+Moreover \(\rho\partial=d_2\). For \(a\in E(n,s)\) supporting a
+nonzero \(d_r\), its connecting image \(\partial a\) is divisible by
+\(\lambda^{r-2}\) but not by \(\lambda^{r-1}\).
+Indeed lifting \(a\) to \(R/\lambda^{m+1}\) is equivalent to divisibility
+of \(\partial a\) by \(\lambda^m\). Use the cofiber sequences for
+the individual powers in the second cofiber display of
+\cite[Construction 7.7]{BX}. The square from \(\lambda^{m+1}\)
+to \(\lambda\) has vertical maps \(\lambda^m\) on the source
+and the identity on the target. Naturality of the boundary gives
+necessity. Conversely if \(\partial a=\lambda^m z\), then
+\(\lambda^{m+1}z=0\), so \(z\) is a boundary for the first
+sequence. The corresponding class modulo \(\lambda^{m+1}\)
+reduces to \(a\) up to the image of \(\pi_{*,*}R\), which itself
+lifts. Now apply \cite[Theorem 9.19(1)]{BHS}.
+
+We fix \(\widetilde 2\in\pi_{0,1}R\) and
+\(\eta\in\pi_{1,1}R\) lifting \(2,\eta\) with reductions \(h_0,h_1\).
+In particular \(\lambda\widetilde 2=2\) in \(\pi_{0,0}R\)
+by \eqref{eq:204inj}. For a homogeneous element \(a\) let \(R/a\)
+denote the cofiber of its shifted multiplication map into \(R\).
+In these conventions \(R/2\) has cells of degrees \((0,0),(1,-1)\),
+and \(N=R/\widetilde 2\) has cells of degrees \((0,0),(1,0)\).
+Both realize to the mod \(2\) Moore spectrum \(\mathbb M\).
+
+\subsection{A lift in the 77-stem}
+For Adams data in small stems we use
+\cite[Theorem 1.1, Corollary 1.2]{IWX} with the published
+chart files \cite{IWXdata}. We spell out the rows needed.
+Put \(u=h_4h_6\) and \(y=x_{77,7}\) in their notation.
+The following are the complete classical \(E_2\) rows in stem 78
+through filtration 7, including their outgoing differentials
+\cite[Tables 6--7]{IWX}, \cite{IWXdata}.
+\[
+\begin{array}{c|c|l}
+ g & \text{basis of }E(78,g) & \text{differential or survival}\\ \hline
+ g<2 & \varnothing & \\
+ 2 & u & d_2u=h_0h_3^2h_6\\
+ 3 & h_0u & d_3(h_0u)=h_0h_6d_0\\
+ 4 & h_0^2u & d_3(h_0^2u)=h_0^2h_6d_0\\
+ 5 & h_0^3u & d_4(h_0^3u)=h_0^2y\\
+ 6 & T_1 & d_2T_1=h_0m_1\\
+   & h_1h_6d_0 & E_\infty\\
+   & h_0^4u & d_4(h_0^4u)=h_0^3y\\
+ 7 & h_0T_1 & d_2(h_0T_1)=h_1d_1g_2\\
+   & h_0^5u & d_4(h_0^5u)=h_0^4y
+\end{array}
+\]
+Write \(A\) and \(F\) for line numbers in the classical
+\(E_2\) and \(E_\infty\) files of \cite{IWXdata}, counting each
+header as line 1. The table reads \texttt{drinfo} and
+\texttt{drtarget} in \(A992\)--\(1000\), interchanging lines
+997 and 998 for display. The survivor is \(F323\).
+In particular \(A996\) and \(A999\) give the \(d_2\)'s on
+\texttt{T1} and \texttt{h0 T1}, with targets \(A962\) and \(A964\).
+The \(d_4\) from \(A995\) to \(A963\) gives \(h_0^2y\ne0\) on \(E_4\).
+
+The \(h_1,h_2\)-products of \(x\) in \(A923\) are \(A957,A1033\).
+The \(h_0\)-chains from \(y\) and \(h_2x\) start
+\(A956\to A961\to A963\) and \(A1033\to A1035\).
+These are products on the second page. Neither \(x\) nor \(y\)
+is assumed to survive.
+The classical \(E_\infty\) chart in stem 77 includes \(h_1x\) in
+filtration 7 and \(h_0y\) in filtration 8. Above filtration 8 its
+only term is \(M\Delta h_1h_3\) in filtration 12, with a visible
+nonzero product \(M\Delta h_1^2h_3\) by \(h_1\).
+These assertions use \(F316\)--\(322\), with the indicated
+\(h_1\)-product from \(F322\) to \(F329\).
+Here \(M\) in a chart name denotes the operation of \cite{IWX}.
+
+\begin{lemma}\label{lem:204lift}
+There exists \(Z\in\pi_{77,7}R\) reducing to \(h_1x\) such that
+\(\widetilde 2 Z=0\).
+\end{lemma}
+\begin{proof}
+Choose lifts \(Z_0\in\pi_{77,7}R\) and \(U\in\pi_{77,8}R\)
+reducing to \(h_1x\) and \(h_0y\), respectively.
+Their ordinary doubles vanish. In fact both doubles have
+filtration at least 9, using \(h_0h_1=0\) for the first,
+and the only possible nonzero detector in this range
+has a nonzero \(\eta\)-multiple. Every double is killed by \(\eta\).
+
+Suppose \(q\in\pi_{77,8}R\) has zero realization and zero reduction.
+This holds for \(q_0=\widetilde 2Z_0\) and \(q_1=\lambda\widetilde 2U\).
+If \(q\ne0\), choose \(k\ge1\) minimal with \(\lambda^kq=0\). Then
+\[
+  0\ne\lambda^{k-1}q=\partial a,\qquad a\in E(78,7-k).
+\]
+As \(q\) is divisible by \(\lambda\), the right hand side is
+divisible by \(\lambda^k\). The table excludes \(k\ge3\).
+For \(k=2\) one must have
+\(\lambda q=\partial(h_0^3u)\).
+
+In fact \(\lambda q_1\ne0\). Otherwise \(A=\widetilde 2U\) would
+satisfy \(\lambda^2 A=0\), whereas \(\rho A=h_0^2y\) is nonzero
+on \(E_4\). This contradicts \cite[Theorem~9.19(2a)]{BHS}
+with \(r=3\), even though the reduction is hit by \(d_4\).
+Thus by replacing \(Z_0\) by \(Z_0+\lambda U\) if needed we arrange
+\(\lambda\widetilde 2 Z_0=0\), since the two possible nonzero
+values of \(\lambda q_i\) agree and have order two.
+
+Now \(\widetilde 2 Z_0=\partial a\) for a \(d_2\)-cycle
+\(a\in E(78,6)\). This cycle is in the span of \(h_1h_6d_0\)
+and \(h_0^4u\). The former lifts and thus has zero connecting image.
+By \(R\)-linearity,
+\[
+ \partial(h_0^4u)=\widetilde 2\,\partial(h_0^3u).
+\]
+Subtracting \(\partial(h_0^3u)\) from \(Z_0\) if necessary
+gives \(Z\) as claimed, since \(\rho\partial(h_0^3u)=0\).
+\end{proof}
+
+\subsection{The Moore pairing in stem 79}
+
+Let \(i_N:R\to N\) and \(p_N:N\to R^{1,0}\) be the bottom and top
+maps. Choose \(\beta\in\pi_{78,7}N\) with \(p_N\beta=Z\), using
+Lemma~\ref{lem:204lift}. There exists
+\(G:\Sigma^{1,1}N\to R\) extending \(\eta\), since
+\(\widetilde 2\eta=0\) in degree \((1,2)\) by \eqref{eq:204inj}
+and \(E(2,0)=0\). Consider \(t=G\beta\in\pi_{79,8}R\).
+
+\begin{lemma}\label{lem:204pair}
+One has
+\[
+ t_{\rm cl}=2a+\eta v,\qquad
+ a\in F^7\pi_{79},\quad v\in F^8\pi_{78}.
+\]
+\end{lemma}
+\begin{proof}
+First \(\rho t\) is zero or \(h_0h_2x\). To see this, reduce the
+cofiber sequence of \(N\) to the cofiber sequence for \(h_0\)
+over \(D\). Since \(h_0h_1=0\), there is a class
+\(\beta_1\in\pi_{2,1}(D\otimes_R N)\) with top projection \(h_1\).
+By exactness \(\rho\beta-\beta_1x\) comes from \(E(78,7)\) on
+the bottom. Multiplication by \(h_1\) kills that group by Lemma~\ref{lem:204_ext},
+so \(\rho t=((\rho G)\beta_1)x\).
+The factor \((\rho G)\beta_1\) belongs to
+\(E(3,2)=\mathbb F_2\{h_0h_2\}\).
+Moreover \(\nu t_{\rm cl}=0\), where \(\nu\) denotes the classical
+Hopf class in stem 3. Indeed \(\nu G_{\rm cl}\) restricts to
+\(\nu\eta=0\) on the bottom and must therefore factor through an
+element of \(\pi_5=0\).
+
+If \(\rho t=0\), then \(t\) is divisible by \(\lambda\),
+so \(t_{\rm cl}\) has filtration at least 9.
+Otherwise \(t_{\rm cl}\) is detected by \(h_0h_2x\).
+By the proof of \cite[Lemma 7.43]{IWX}, after realization there
+exists \(\gamma\in\pi_{79}\) detected by \(h_2x\)
+with \(2\nu\gamma=0\). Its double is detected by \(h_0h_2x\)
+by the visible product from \(F331\) to \(F332\).
+In the latter case subtract \(2\gamma\), reaching filtration at least
+9 while preserving annihilation by \(\nu\).
+
+Here are all rows of the classical \(E_\infty\) chart in stem 79
+from filtration 9 onward, with the relevant products
+\cite{IWXdata}. In particular filtration 9 is empty, since
+\(d_4(h_0e_2)=h_1^3 x\) by \cite[Lemma 5.46 and Table 7]{IWX}
+after realization.
+\[
+\begin{array}{c|l|l}
+ s&\text{basis class}&\text{product}\\ \hline
+ 10 & h_1 x_{78,9} & \eta\ \text{from } x_{78,9}\\
+ 11 & x_{79,11} & \eta\ \text{from } h_0^6u\\
+ 13 & \Delta^2 n & \nu\ \text{to } \Delta^2h_2 n\\
+ 14 & M e_0^2 & \eta\ \text{from }e_0 A'\\
+ 36\text{--}40 & P^4 h_0^{s-29}Q' & \text{one }h_0\text{-tower}
+\end{array}
+\]
+The products to filtrations 11 and 14 are the hidden extensions of
+\cite[Lemmas 7.82--83 and Table 18]{IWX}. Stem 79 occupies
+\(F330\)--\(342\), with the displayed range starting at \(F334\)
+after the \(d_4\) from \(A1075\) to \(A1037\).
+Use the \(h_1\)-targets of \(F327,F324,F328\) in order
+(\texttt{h} marks hidden extensions), the \(h_2\)-target
+\(F369\) of \(F336\), and the \(h_0\)-tower \(F338\)--\(342\).
+Using these classical rows avoids any dependence on the discrepancy
+between weights 42 and 44 in the proof of Lemma 7.83.
+Remove terms in filtrations 10 and 11 in order by subtracting
+the indicated \(\eta\)-multiples. This preserves annihilation by
+\(\nu\), so the result cannot be detected in filtration 13 by the
+displayed visible nonzero \(\nu\)-product. Remove a possible term
+in filtration 14 in the same way. All \(\eta\)-preimages used
+have filtration at least 8.
+
+The remainder lies in \(F^{36}\pi_{79}\), cyclic of order \(32\)
+by the visible tower. It is killed by \(16\). Indeed
+\(2G_{\rm cl}\) factors through the top cell by an element of
+\(\pi_2=\mathbb Z/2\), so \(4t_{\rm cl}=0\).
+The \(\eta\)-terms are killed by 2. If we subtracted \(2\gamma\),
+we use \(32\gamma=0\) here, since the entire \(2\)-primary group
+in stem 79 has exponent 32 by \cite[Corollary 1.3 and Table 1]{IWX}.
+The remainder is therefore divisible by 2 inside \(F^{36}\pi_{79}\).
+This proves the lemma.
+\end{proof}
+
+\subsection{Retaining the bottom cell of a quadratic construction}
+
+Choose \(\theta_5\) detected by \(h_5^2\) in the \(2\)-primary
+\(62\)-stem by \cite[Corollary 1.2]{IWX} and row 204 of the
+classical \(E_\infty\) file \cite{IWXdata}. It has order two
+since this group is \((\mathbb Z/2)^4\) by
+\cite[Corollary 1.3 and Table 1]{IWX}. See also
+\cite[Corollary 1.3]{Xu62} and the correction of an intermediate
+step in \cite[Lemmas 6.10, 6.14, 7.137 and Remark 7.11]{IWX}.%
+\footnote{In reading the proof of \cite[Lemma 6.14]{IWX},
+the vanishing in stem $49$ relevant to the bracket is that
+of the $2$-primary $v_1$-torsion. The ordinary cokernel
+of $J$ there is nonzero \cite[Table~1 and p.~117]{IWX}.
+To check this distinction, the first entry
+$\nu\{n\}$ vanishes after $K(1)$-localization. The local groups
+in stems $34,42$ inject into $KO$ by the fiber sequence in
+\cite[p.~918]{BG} and the table in \cite[p.~2764]{BMQ}.
+Now $\nu$ maps to zero in $KO$ and twice the local group in
+stem $42$ is zero. Thus the localized bracket with last two
+entries $\sigma,2\sigma$ is zero with zero indeterminacy, and
+localization is injective in stem $49$ at two.}
+Lift \(\theta_5\) to
+\(\Theta\in\pi_{62,2}R\) with reduction \(h_5^2\).
+Then \(2\Theta=0\) by \eqref{eq:204inj} and \(E(63,0)=0\).
+
+\begin{lemma}\label{lem:204quad}
+There exists a cofiber sequence
+\[
+ B=R^{124,4}\longrightarrow Q\longrightarrow
+ L=R^{126,2}/2 \xrightarrow{\delta}\Sigma B=R^{125,3}
+\]
+and a map \(H:Q\to R\) restricting to \(\Theta^2\) on \(B\).
+The restriction of \(\delta_{\rm cl}\) to the bottom of \(L_{\rm cl}\)
+is \(\eta\).
+After reduction the three cells of \(Q\) split, in degrees
+\((124,4),(126,2),(127,1)\), and \(H\) has components
+\(0,h_6^2,h_7\) in that order.
+\end{lemma}
+\begin{proof}
+Use the initial construction of \cite[proof of Theorem 7.15]{BX}
+at \(j=5\), through the first three-cell diagram of that proof.
+We explain why it works over \(R\) before any assumption on the
+square of \(\Theta\).
+
+First extend \(\Theta\) to
+\(\widehat\Theta:R^{62,2}/2\to R\).
+After reduction its source splits with cells \(a,b\) in
+\((62,2),(63,1)\). Their images are \(h_5^2,h_6\).
+For the second assertion use the first \(\lambda\)-Bockstein,
+as in property \((*)\) of that proof.
+Since \(2=\lambda\widetilde 2\), this Bockstein sends \(b\)
+to \(h_0a\). Thus the image of \(b\) has first Bockstein
+\(h_0 h_5^2\ne0\) by Lemma~\ref{lem:204_ext}.
+The only nonzero class of \(E(63,1)\) is \(h_6\).
+Here and below \(E(2^j-1,1)\) is generated by the primitive
+\(\xi_1^{2^j}\). Indeed its dual is the space of indecomposables in
+degree \(2^j\), spanned by \(\mathrm{Sq}^{2^j}\).
+
+Apply \(D_2(Y)=(Y\otimes_R Y)_{hC_2}\) to \(\widehat\Theta\)
+and postcompose with multiplication into \(R\).
+Using the cell notation of \cite[Examples 7.13--14]{BX},
+the inclusion in the first three-cell diagram of
+\cite[proof of Theorem 7.15]{BX} has cells
+\[
+\begin{array}{c|c}
+ Q_0(a)&(124,4)\\
+ Q_0(b)&(126,2)\\
+ Q_1(b)-Q_3(a)&(127,1).
+\end{array}
+\]
+The middle cell attaches to the bottom by \(\lambda^2\eta\),
+and the top attaches to the middle by
+\(\lambda\widetilde 2=2\). These data give precisely the
+cofiber sequence asserted above. No specification of the full
+top attaching map is needed.
+
+Here is more detail on passage to these three cells.
+Use the filtration through degree \(127\) in the cell structure of
+\cite[Example 7.14]{BX}. On the associated graded of the two-cell
+filtration the mixed terms form an induced \(C_2\)-object. Their
+homotopy orbits give just the single cell \(ab\).
+All its cells have internal degree \(128\), so realization detects
+their attaching maps, as in \cite[Example 7.13, footnote 13]{BX}.
+Indeed realization is fully faithful on finite extensions of
+\(R^{k,128-k}\). On shifts of a single generator this follows from
+\(\pi_{m,-m}R\cong\pi_m\) for all \(m\), and the general case
+follows by finite extensions in both variables. For \(m\ge0\) the
+isomorphism follows from \eqref{eq:204inj} and the filtration
+comparison. For \(m<0\) use \eqref{eq:204inj} and connectivity.
+Indeed \(m+1<0\) gives a negative stem, and for \(m=-1\) only
+negative filtrations in stem zero occur in that criterion.
+The orbit filtration uses only these extensions, since the two
+input cells have internal degree $64$ and taking homotopy orbits
+adds categorical suspensions, preserving the internal degree $128$.
+The classical diagram for modules over the completed sphere comes
+from extension of scalars from the sphere, which is symmetric
+monoidal for the relative tensor product.
+Each finite orbit stage realizes to the corresponding classical stage
+over \(S^\wedge_2\) since realization preserves colimits and tensor
+products.
+
+In the classical diagram of \cite[\S7.2, preceding Theorem 7.15]{BX},
+take \(Q_0(a)\) and \(Q_0(b)\). The latter label specifies the
+cell in that diagram attaching to \(Q_0(a)\) by \(\eta\), with
+degree zero on both \(125\)-cells. Its identification with the
+orbit image of \(b\otimes b\) is made after reduction below.
+The quotient of the \(126\)-skeleton by these two cells is a wedge
+of a \(125\)-sphere, labelled \(ab\), and a Moore object on
+\(Q_1(a),Q_2(a)\) with attaching map \(2\).
+In this quotient the diagram gives the same attachment for both
+\(Q_1(b)\) and \(Q_3(a)\). Each has zero component on \(ab\)
+and an \(\eta\)-arrow to \(Q_1(a)\), the bottom of the Moore object.
+Indeed \(\pi_1\mathbb M\) has order two generated by the image
+of \(\eta\) on the bottom cell, since multiplication by two
+kills \(\pi_1\) and is injective on \(\pi_0\) of the sphere.
+Their difference therefore attaches to the two chosen cells,
+with degree \(2\) to \(Q_0(b)\). Choose a lift of this attachment
+by the cofiber exact sequence. This gives the inclusion over \(R\) using only
+the classical cell data. The powers of \(\lambda\) are forced by
+the shifts. In particular, desuspending the middle cell once
+gives degree \((125,3)\), differing from the bottom by \((1,-1)\),
+where the lift of \(\eta\) is \(\lambda^2\eta\).
+
+Restrict the quadratic map along this inclusion to obtain \(H\).
+It is \(\Theta^2\) on the bottom. After reduction, all cells split,
+since the adjacent attaching coefficients are even and the remaining
+attaching maps have negative filtration. Maps from a higher cell
+to a lower cell of this splitting also have negative filtration,
+so the components of the inclusion are determined by its ordinary
+cellular coefficients modulo \(2\). In the other direction a map
+from a lower to a higher cell vanishes by negative stem.
+The cells \(Q_0(a)\) and \(Q_0(b)\) map by the squares of the images
+of \(a,b\), as in \cite[Example 7.13, proof of Theorem 7.15]{BX}.
+These are \(h_5^4=0\) and \(h_6^2\).
+
+Here is a check on the equal-degree cells $Q_0(b),Q_2(a)$,
+which cannot be distinguished by degree alone. After base change
+to $D$, the splitting of $Y=R^{62,2}/2$ gives two diagonal orbit
+summands of $D_2(Y)$ and one mixed summand. In bidegree $(126,2)$
+only the two indicated cells contribute. Lower cells have negative
+relative filtration, higher ones negative relative stem.
+The orbit image of $b\otimes b$ is nonzero on the second diagonal.
+Its first Bockstein vanishes, since before taking orbits this
+Bockstein is $h_0(a\otimes b+b\otimes a)$ and the two terms have
+the same orbit image. Indeed the two adjacent cellular coefficients
+in the tensor square are $2$ and $-2$. On the first diagonal
+$Q_2(a)$ has nonzero Bockstein, projecting to $h_0Q_1(a)$
+modulo the bottom cell by the degree-two attachment. The inclusion
+of that diagonal from the bottom of $Y$ splits after reduction,
+so this is still nonzero in the full orbit object. Thus the kernel
+is precisely the line of the orbit image of $b\otimes b$.
+The chosen middle cell maps nontrivially by its cellular coefficient.
+It has zero Bockstein since its attachment is divisible by
+$\lambda^2$. Hence it maps to that line and evaluates to $h_6^2$.
+
+The first Bockstein on the top projects to \(h_0\) on the middle
+cell, since the quotient is \(R^{126,2}/2\).
+The bottom contributes zero to its image under \(H\).
+Hence the top component of \(H\) has first Bockstein
+\(h_0h_6^2\ne0\) by Lemma~\ref{lem:204_ext},
+so it is the unique nonzero class \(h_7\) in \(E(127,1)\).
+\end{proof}
+
+\subsection{Lifting through a modified complex}
+
+Form \(Q'=Q\cup_B(B/2)\). There is a cofiber sequence
+\[
+ B/2\longrightarrow Q'\longrightarrow L
+  \xrightarrow{\,\bar\delta\,}\Sigma(B/2),
+\]
+where \(\bar\delta\) is the composite of \(\delta\) with the
+map induced by the bottom inclusion of \(B/2\).
+The map \(H\) extends to \(H':Q'\to R\), since \(2\Theta^2=0\).
+After reduction \(B\to B/2\) is a split inclusion, so the previous
+splitting acquires just one more cell, of degree \((125,3)\).
+This cell maps to zero by Lemma~\ref{lem:204_ext},
+since \(E(125,3)=0\).
+
+We next construct \(f:R^{204,8}\to L\).
+The square below induces \(c:\Sigma^{0,-1}N\to R/2\) on cofibers.
+\[
+\begin{array}{ccc}
+ R &\xrightarrow{\ \widetilde 2\ }& R^{0,-1}\\
+ \big\Vert &&\big\downarrow{\lambda}\\
+ R &\xrightarrow{\ 2\ }& R .
+\end{array}
+\]
+It realizes to an equivalence compatible with the bottom and top
+maps. After reduction it induces the identity on the top quotient
+and has zero component to the bottom of \(R/2\).
+Indeed maps from either cell of its source to \(D\) have negative
+filtration.
+
+First let \(f_0\) be the composite of the indicated shifts of
+\(\beta\) and \(c\),
+\[
+ R^{204,8}\xrightarrow{\ \beta\ }\Sigma^{126,1}N
+ \xrightarrow{\ c\ } L.
+\]
+Its components after reduction are \(0,h_1x\), in order from the bottom.
+The ordinary map \(\delta_{\rm cl}c_{\rm cl}\), after desuspension,
+is another extension of \(\eta\) across \(\mathbb M\).
+It differs from \(G_{\rm cl}\) by a map through the top cell given
+by a class of \(\pi_2=\mathbb Z/2\{\eta^2\}\).
+Thus \((\delta f_0)_{\rm cl}\) differs from \(t_{\rm cl}\) by at
+most \(\eta^2 Z_{\rm cl}\).
+By Lemma~\ref{lem:204pair}, we obtain
+\[
+ (\delta f_0)_{\rm cl}=2a+\eta v',\qquad
+ a\in F^7\pi_{79},\quad v'\in F^8\pi_{78},
+\]
+since \(\eta Z_{\rm cl}\) has filtration at least 8.
+Lift \(v'\) to \(V\in\pi_{78,7}R\).
+Use \(\beta-i_NV\) in place of \(\beta\) to define \(f\).
+Its two reduced components are unchanged and
+\((\delta f)_{\rm cl}=2a\).
+
+The class \(\delta f\) lies in \(\pi_{79,5}R\).
+This group injects into ordinary homotopy by \eqref{eq:204inj},
+since \(E(80,g)=0\) for \(g\le3\) by Lemma~\ref{lem:204_ext}.
+As \(a\) lifts to \(\pi_{79,5}R\), we conclude
+\(\delta f=2\widetilde a\) in that group for any such lift.
+Consequently \(\bar\delta f=0\) and \(f\) lifts to
+\(f':R^{204,8}\to Q'\).
+Both maps from the bottom two cells under \(H'\) vanish after
+reduction, and the component of \(f\) to the cell in degree
+\((126,2)\) is zero there. It follows that
+\[
+ \rho(H'f')=h_7h_1x=w.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:204}]
+The lift \(H'f'\) rules out outgoing Adams differentials on \(w\).
+By Lemma~\ref{lem:204_ext},
+\(h_1^2w\ne0\) in \(E(206,10)\), so in particular \(w\ne0\).
+An incoming \(d_r\) must start in \(E(205,8-r)\).
+For \(r\ge2\) this group is zero except for \(r=3\).
+If \(d_3v=w\), then \(h_1^2v=0\) on \(E_3\), since
+\(h_1^2 E(205,5)=0\) already on \(E_2\).
+But \(h_1^2w\) is a \(d_2\)-cycle by multiplicativity, and cannot
+be a \(d_2\)-boundary since \(E(207,8)=0\), again by
+Lemma~\ref{lem:204_ext}. This contradicts
+\(d_3(h_1^2v)=h_1^2w\) since \(h_1^2\) is permanent.
+Thus \(w\) survives nontrivially. The comparison above gives
+an ordinary class of Adams filtration 8.
+\end{proof}
+
+\section{A finite calculation over the Brown--Peterson Hopf algebroid}
+\label{sec:bpres}
+
+This section specifies and justifies the calculation used at the prime three.
+In particular, it explains how to make a finite-precision calculation certify
+results over the local integers, and how to compute products without assuming
+that a chosen resolution carries a multiplication.
+
+Use the sphere's $3$-local Adams--Novikov spectral sequence based on $BP$.
+Let $E(n,s)=E_2^{s,n+s}$, with stem $n$, filtration $s$ and internal
+degree $t=n+s$. We use its convergence to $(\pi_n^S)_{(3)}$ and the
+identification of the second page and its product with cobar cohomology
+and the cup product \cite[\S2, (2)]{BS},
+\cite[Propositions 2.2.6 and 2.2.11, Appendix A1.2]{R}.
+More explicitly, a right coaction $\sum m_i\otimes g_i$ becomes
+$\sum c(g_i)\otimes m_i$ on the left, where $c$ is conjugation
+\cite[after A1.1.4]{R}. This takes $\eta_R$ to $\eta_L$ and preserves
+the diagonal coaction in the original order of the two comodules,
+since $c(gh)=c(g)c(h)$ and every cooperation has even internal degree.
+On the unit, the tensor of two cochains evaluates on $1\otimes1$
+as $f(1)\otimes g(1)$. Both pairings extend multiplication of the
+unit on the tensor of resolutions and agree by comparison
+\cite[Ch.~IV, pp.~91--96, 103--107, Theorem~4.4]{BMMS},
+\cite[A1.2.9, A1.2.12--13]{R}. Each summand in the sign exponent
+in \cite[(A1.2.15)]{R} contains an internal degree, so the product
+of unit cobar words is concatenation in the given order.
+In the Leibniz rule of \cite[p.~110]{BMMS} a left factor of
+bidegree $(s,t)$ contributes the sign $(-1)^{t-s}=(-1)^s$
+to the term differentiating the right factor.
+The sphere is connective of finite type and the cooperations are free
+on both sides. They and the coefficients are concentrated in degrees
+divisible by $4$. Thus the only possible $d_r$, of bidegree $(-1,r)$
+in our notation, have $r\equiv1\bmod 4$. In particular $E_5=E$.
+
+\paragraph{Inputs.}
+Let $A=\mathbb Z_{(3)}[v_1,v_2,\ldots]$ and
+$\Gamma=A[t_1,t_2,\ldots]$ in left coordinates, with
+$|v_i|=|t_i|=2(3^i-1)$. Weight means internal degree divided by four.
+The computation uses $0\le t\le304$ and $0\le s\le26$, with
+one further differential to filtration $27$.
+Only the four pairs of variables of weights $1,4,13,40$ can occur,
+since the next weight is $121$.
+
+In Hazewinkel coordinates the rational logarithm has coefficients
+$\ell_i$ satisfying
+\[
+ 3\ell_i=\sum_{a=0}^{i-1}\ell_a v_{i-a}^{3^a},\qquad
+ \eta_R(\ell_i)=\sum_{a=0}^i\ell_a t_{i-a}^{3^a},
+ \qquad \ell_0=t_0=1
+\]
+\cite[Theorems 4.1.18--19 and A2.2.3]{R}.
+To compute $\Delta(t_i)$ denote the two cooperation variables by $t,u$.
+Apply the second formula twice and solve
+\[
+ \sum_{a=0}^i \ell_a \Delta(t_{i-a})^{3^a}
+   =\sum_{0\le a\le b\le i}
+    \ell_a t_{b-a}^{3^a} u_{i-b}^{3^b}.
+\]
+This uses $\eta_R(v)\otimes 1=1\otimes v$ between the two slots.
+In \texttt{law.py} we clear logarithmic denominators using $3^i\ell_i$,
+solve each triangular equation, and check every coefficient division
+over the integers before reducing.
+
+The operation $\alpha_1$ has cocycle $t_1=(\eta_R v_1-v_1)/3$.
+For $\beta_{i/j}$ put
+\[
+ \theta_{i/j}=\frac{\eta_R(v_2^i)-v_2^i}{v_1^j}
+            \quad\text{in }\Gamma/(3).
+\]
+All the pairs used below satisfy $1\le j\le3^{\nu_3(i)}$.
+Here $v_1$ is invariant modulo $3$, and $\eta_R(v_2)-v_2$
+is divisible by $v_1$ there. Thus the displayed quotient is polynomial
+by Frobenius and is a one-cocycle by the cobar identity $d^2=0$.
+Write $j_b$ for the Ext boundary for multiplication by $v_1^b$
+modulo $3$, and $j_*$ for the integral boundary for multiplication
+by $3$. For $i=m3^r$ with $3\nmid m$ and $b\le3^r$, the convention
+in \cite[(3), pp.~4352--4353 and 4366]{BS} is
+\[
+ \beta_{i/b}=j_*(j_b(v_2^i)),\qquad
+ j_b(v_2^i)=[\theta_{i/b}].
+\]
+The bidegree is $(16i-4b-2,2)$ and $\beta_i=\beta_{i/1}$.
+We use these signs throughout. Even replacing $v_1,v_2$ by
+$d v_1,e v_2+f v_1^4$ modulo $3$, with $d,e$ units, only rescales
+the class by $e^i d^{-b}$, by Frobenius.
+
+For comparison, inverting $v_2$, the formulas of \cite[p.~173]{R}
+give modulo $3$
+\[
+ x_{2,0}=v_2,\quad x_{2,1}\equiv v_2^3\bmod v_1^3,\quad
+ x_{2,2}\equiv v_2^9-v_1^8v_2^7\bmod v_1^9.
+\]
+Thus $x_{2,r}^m$ reduces to $v_2^i$ modulo $v_1^b$ for the indices
+$3/3,6/3,15/2,15/3$ and $9/8,18/8,18/4,18/2$.
+At $9/9$ the correction contributes $-\theta_{7/1}$ to
+the first boundary and $-\beta_7$ to the second, since $v_1$
+is invariant modulo $3$ \cite[pp.~220--221]{R}.
+
+\subsection{The resolution}
+
+Resolve the unit left comodule $A$ by extended comodules
+\[
+ F_s=\Gamma\otimes_{A,\eta_R}V_s,\qquad V_s=\bigoplus_{g} A g.
+\]
+The coaction is $\Delta$ on the first factor.
+As a left $A$-module, $F_s$ has basis $t^I\otimes g$.
+We give the counit projection $q_s:F_s\to V_{s+1}$ of the
+differential $D_s$. This is an $A$-linear map and
+\[
+ D_s=(1\otimes q_s)\psi_s,\qquad
+ \psi_s:F_s\longrightarrow \Gamma\otimes_A F_s.
+\]
+In particular a coefficient of $q_s$ passes through $\eta_R$ in
+the formula for $D_s$. This explains \texttt{moveR} and
+\texttt{adjoint} in \texttt{res.cpp}.
+
+Start with $V_0=A$ and $A\to F_0$ the left unit.
+Let $X_s$ be the image of the preceding arrow. Maintain a set
+$P_s$ of basis positions such that coordinate projection from $X_s$
+to $A\{P_s\}$ is an isomorphism. Write $U_s$ for the complementary
+set of positions, so $F_s=X_s\oplus A\{U_s\}$ as $A$-modules.
+Initially $P_0$ consists of the constant monomial.
+Choose a subset of $U_s$ to correspond bijectively to the generators
+of $V_{s+1}$, preserving weight. On $U_s$ send these positions to
+their corresponding generators and the others to zero. Extend by
+$q_s(X_s)=0$. This forces $D_s(X_s)=0$ by the subcomodule property.
+
+Here is how to choose the subset and $P_{s+1}$ simultaneously.
+Process positions in increasing weight. Work first modulo
+$\mathfrak m=(3,v_1,v_2,\ldots)$, in left $A$-coordinates.
+In weight $d$ form the rows $D_s(u)$ for $u\in U_s$ of weight $d$,
+temporarily omitting $1\otimes q_s(u)$. All other terms are known.
+Indeed only positive cooperation weight in the first factor can
+contribute, so the second has smaller weight. To check the effect
+of the right unit put $e_i=\eta_R(v_i)|_{v_1=v_2=\cdots=0}$.
+Applying $\eta_R$ to the first logarithm identity and using the
+second gives
+\[
+ e_i=3t_i-\sum_{0<a<i} t_a e_{i-a}^{3^a}.
+\]
+Thus $3\mid e_i$ inductively. In particular coefficients of
+positive weight in earlier $q_s$ values disappear after applying
+$\eta_R$ and reducing modulo $\mathfrak m$.
+
+Row reduce over $\mathbb F_3$. For each row independent
+of earlier ones, choose the resulting pivot. For a dependent row add
+a new generator corresponding to $u$ and take the resulting
+$1\otimes q_s(u)$ position for a pivot. This new unit column is zero
+in every other row in weight $d$. Thus the rows project isomorphically
+onto the chosen positions over $\mathbb F_3$.
+
+To finish weight $d$ solve for the values of $q_s$ on $P_s$
+by annihilating the images of $U_{s-1}$, using the augmentation at
+$s=0$. The matrix in weight $d$ on the new unknowns has degree-zero
+entries and is invertible modulo three, by the preceding stage.
+Terms with smaller basis weight are already known. More precisely,
+the scalar block of $D_s$ from the weight-$d$ rows of $U_s$ to the
+weight-$d$ pivot positions of $P_{s+1}$ reduces to the block used
+for pivot selection. Induct on stage and then weight. The previous
+solves reduce to the same systems on scalar coefficients, with
+unique solutions, and the right-unit calculation eliminates all
+other coefficients upon reduction. The blocks need only be congruent
+modulo three, since even at $v=0$ one has $\eta_R(v_1)=3t_1$.
+
+The integral diagonal blocks thus have unit determinants. By
+triangularity in basis weight, projection of the rows onto the
+chosen positions is an isomorphism over $A$. Consequently $D_s$
+is injective on $A\{U_s\}$ with the required property on its image.
+This proves exactness and the claimed splitting. All choices extend
+without changing earlier ones. Each weight and stage uses finite
+sets. All maps preserve weight and coefficients have nonnegative
+weight, so no basis position of weight $>76$ can contribute in
+weight $\le76$, even in an earlier solve. The differential to
+filtration $27$ suffices through filtration $26$ at $t\le304$.
+
+In the code \texttt{model} makes the choices modulo $\mathfrak m$,
+then \texttt{lift} uses the same choices with all coefficients in
+$A/(3^7)$. The systems in \texttt{solve} have unit determinant in
+the local ring at each weight. Thus the latter calculation is the
+reduction of the integral construction, with no precision lost.
+The same split construction works modulo $3$.
+
+\subsection{Differentials and products on primitives}
+
+For clarity, a primitive of a left comodule means a $y$ with
+$\psi y=1\otimes y$. In $F_s$ it is uniquely $1\otimes z$
+for $z\in V_s$, by the counit. The primitive complex computes the
+desired Ext. Indeed maps into an extended comodule are the same
+as $A$-linear maps into its cogenerators. A map defined on an
+$A$-split subcomodule therefore extends. As a result this resolution
+and the extended cobar resolution admit comparison maps lifting
+the unit in both directions, unique up to homotopy. At each step
+extend the forced map on the image of the preceding arrow, using
+the splitting. For homotopy uniqueness, after subtracting the
+homotopy already constructed in lower degrees the difference
+vanishes on that image, so factors over the next image and extends
+in the same fashion. The primitive complexes are thus homotopy
+equivalent. The comparisons can also be reduced modulo $3$.
+
+For $z=\sum a_g g$ the differential in $V$ takes the form
+\[
+ d_s(z)=q_s\left(\sum_g \eta_R(a_g)\otimes g\right).
+\]
+For a one-cocycle $\theta$ as above, use
+\begin{equation}\label{eq:cupone}
+ z\longmapsto q_s\left(\sum_g\theta\,\eta_R(a_g)\otimes g\right)
+\end{equation}
+on cycles, over the ring on which $\theta$ is defined.
+We verify that this is left multiplication. Since
+$\Delta\theta=\theta\otimes1+1\otimes\theta$,
+writing $y=1\otimes z$ we have
+$\psi(\theta y)=\theta\otimes y+1\otimes\theta y$.
+It follows that $D_s(\theta y)$ is a primitive cycle if $y$ is.
+Given a comparison $f$ of such resolutions,
+$f(\theta y)-\theta f(y)$ is primitive by this formula.
+Its differential accounts for the difference between the two answers.
+Therefore it suffices to identify the operation in the cobar resolution.
+There $D_s$ is the alternating sum of the coproduct insertions
+followed by the unit-comodule term. In $D_s(\theta\otimes z)$ the
+first insertion contributes $1\otimes\theta\otimes z$ and
+$\theta\otimes1\otimes z$. The latter and all remaining terms
+are $\theta$ times $D_s(1\otimes z)$ in the first factor, hence
+sum to zero. Projection gives the cobar cup product with $\theta$
+on the left \cite[(A1.2.15)]{R}. This also proves independence
+of the representative in \eqref{eq:cupone}.
+
+Use \eqref{eq:cupone} integrally for $t_1$. For $\beta_{i/j}$
+apply \eqref{eq:cupone} modulo $3$ to the reduction of the integral
+cycle. Lift the result coefficientwise, take its differential and
+divide by $3$. This is multiplication by the integral connecting
+image of $\theta_{i/j}$ since the right factor has a closed integral
+lift, by the cobar product rule and compatibility of the comparisons
+with reduction. These are the operations of \texttt{applyQ}
+followed by \texttt{buildall} in \texttt{smith.cpp}.
+
+\subsection{Why the finite precision suffices}
+\label{sec:precision}
+
+Fix an internal degree and put $P=3^7=2187$.
+For every primitive differential, \texttt{Basis::build} finds
+columns $r_i b_i$ in the integral image with
+$r_i=3^{e_i}<P$, nondecreasing in $i$. Each $b_i$ has a unit
+pivot, normalized to one, and vanishes at all previous pivots.
+Here and throughout, an integral vector known only modulo $P/r_i$
+means that the computation follows exact column operations over
+$\mathbb Z_{(3)}$ up to that precision.
+
+More explicitly, at level $r$ the residual columns have been
+divided by $r$. Clear all previous pivot coordinates using $b_i$,
+which is legal on the original columns since $r_i\mid r$.
+If a unit occurs, pivot on one such entry and normalize.
+If the residual is nonzero but entirely divisible by $3$, pass
+its quotient to the level $3r$. Discard a zero residue.
+Precision is $P/r$ in these operations and all normalizations
+are by units. Thus an exact run with the same choices produces
+lifts of the stored columns. Any discarded residual, before
+division by $r$, lies in $P$ times the ambient module. No claim
+that it vanishes integrally is needed.
+
+Write $k_s$ for the number of pivots found in the map to $V_s$
+and $k_0=0$. They give independent columns, hence lower bounds
+on the rational ranks. The program checks, in each internal
+degree $t$ and at each $0\le s\le26$,
+\[
+ k_s+k_{s+1}=\operatorname{rank}_{\mathbb Z_{(3)}} (V_s)_t
+                  -\mathbf1_{(s,t)=(0,0)} .
+\]
+Since $d^2=0$ and the unit survives, the actual ranks must
+attain both lower bounds. In positive cohomological degrees
+through $26$ the $b_i$ for the incoming map thus form a basis
+of the kernel of the outgoing map. Indeed they span the rational
+kernel and their unit triangular minor makes their span saturated.
+In particular every discarded residual is a combination of the
+$b_i$ with coefficients divisible by $P$, so lies in the span
+of the $r_i b_i$. These latter columns generate the entire
+image. Keeping the $b_i$ with $r_i>1$ now gives a direct sum
+of cyclic groups of the indicated orders, with no ambiguity
+from higher powers of three.
+
+The input $b_i$ for multiplication by $\alpha_1$ is known
+modulo $P/r_i$ (modulo $P$ for the unit).
+For a $\beta$ operation its reduction modulo three suffices,
+and the final connecting map gives precision $P/3$.
+For coordinates at the target take the minimum of the available
+precision and all the target $P/r_j$. The program checks it is
+at least every target order before reading off coefficients by
+successive pivot subtraction. The residual must vanish to this
+precision. It also checks that each product is killed by three.
+These tests concern data actually used by the calculation.
+
+\paragraph{Indexing and implementation.}
+In each $(n,s)$ the nonunit cyclic summands just obtained are
+numbered $0,1,\ldots$ in their order of production. We denote their
+generators by $e(n,s,i)$, named
+\texttt{r}$n$\texttt{\_}$s$\texttt{\_}$i$ in \texttt{convert.py}.
+For example the second subscript in \texttt{r281\_7\_2} specifies
+filtration seven, and the last selects the third generator.
+The full product table is generated by \texttt{check/bp/run.py};
+its final steps test the assertions made below, including the
+linear certificates.
+
+For reproducibility, monomial indices in each of $v,t,u$ use
+fields of widths $7,5,3,2$ bits, respectively for generators
+$1,2,3,4$. The exponents at weight at most $76$ are bounded by
+$76,19,5,1$, so addition of indices in any such product is
+carry-free between fields. In \texttt{law.py} the temporary
+byte exponents never reach the cutoff $255$. Products for the
+structure maps have weight at most $40$, and even the undivided
+Greek letter numerators have weight at most $4\cdot18=72$.
+The auxiliary upper bound $80$ serves only as a check.
+Before writing, \texttt{writepoly} verifies that all coefficients
+fit the signed 64-bit input type. All computations after
+conversion use integral arithmetic.
+There are $2285$ coefficient monomials through weight $76$.
+For a pair of blocks of total weight $d$ the array in
+\texttt{init} concatenates, in order of the first monomial, the
+monomials of complementary weight. Its lengths are all computed
+before repeating the procedure for triples. Thus each permitted
+tuple has a distinct address. The modular products in the resolution
+fit in a signed 32-bit integer since entries are reduced after a
+single multiply-add and $2187^2+2\cdot2187<2^{31}$.
+The scalar accumulations in elimination use 64-bit unsigned integers.
+Each fixed coordinate receives at most one term per column or pivot,
+with fewer than $10^6$ positions in a frame, so these sums are below
+$10^6\cdot2187^2+2187$.
+All reductions terminate by increasing weight or filtration, or by
+eliminating a new pivot or decreasing the available precision.
+
+\paragraph{Checks on low filtrations.}
+We compare every positive internal degree $4w\le304$ with
+\cite[Theorem~5.2.6(a,b), Corollary~5.4.5(a), pp.~160, 173, 175]{R}.
+In filtration one the sole summand has order $3^{1+\nu_3(w)}$.
+For filtration two set $A_0=1$ and $A_i=4\cdot3^{i-1}-1$ for $i>0$.
+Write $m=h3^i$ with $3\nmid h$ and take $1\le j\le3^i$ for $h=1$,
+$1\le j\le A_i$ otherwise. At $w=4m-j$ include a summand of order
+$3^{1+k}$ with
+\[
+ k=\max\bigl(\{0\}\cup\{1\le r\le i:3^r\mid j,\ j\le A_{i-r}\}\bigr).
+\]
+Since $j\le4m/3$, it suffices to take $1\le m\le28$.
+The script \texttt{products.py} checks all $76$ and $45$ cyclic
+orders, respectively, degree by degree. This provides a check
+independent of the proof of exactness.
+
+\section{Permanent products at three}
+\label{sec:products3}
+
+\begin{theorem}\label{thm:216}
+There is a permanent class $x_{106}=\beta_{9/9}+c\beta_7$
+with $c\in\{1,-1\}$. The product of any representatives of
+$\beta_{9/8}$ and $x_{106}$ is nonzero in $(\pi^S_{216})_{(3)}$.
+\end{theorem}
+
+\begin{proof}
+The proof of \cite[Lemma~4.3, p.~4364]{BS} recalls the permanent
+class in \cite[Table A3.4, p.~373]{R} and explicitly writes its
+lift as $j_9(v_2^9)+c j_1(v_2^7)$ with $c=\pm1$. Applying $j_*$
+gives the asserted form up to a unit. This lift fixes the convention
+in view of the change at $9/9$ in Section~\ref{sec:bpres}.
+Theorem~5.1 of \cite{BS} for $9t+9$ at $t=0$, $j=8$ gives
+permanence of $\beta_{9/8}$ in stem $110$.
+In the ordered bases of Section~\ref{sec:bpres}, \texttt{products.py}
+verifies
+\[
+ E(106,2)=\mathbb F_3^2,\qquad
+ \beta_{9/9}=(2,0),\qquad \beta_7=(0,2).
+\]
+Multiplication by $\beta_{9/8}$ into $E(216,4)=\mathbb F_3$
+has row $(2,0)$, hence kernel $\mathbb F_3\beta_7$ and value
+$1$ on $\beta_{9/9}+c\beta_7$ for every $c\in\mathbb F_3$.
+Thus the ambiguity in $c$ has no effect. No possible differential
+can enter filtration four, and the product rule excludes all
+outgoing differentials. A nonzero associated graded product
+implies that every product of the specified representatives
+is nonzero.
+\end{proof}
+
+\begin{proposition}\label{prop:other3}
+The $3$-primary stable stem is nonzero for
+\[
+ n=166,174,180,184,196,230,236,254,270,278,300.
+\]
+\end{proposition}
+
+\begin{proof}
+Here are the other nonzero values of products on the unit
+used from \texttt{products.py}.
+\[
+\begin{array}{c|c|l}
+ n&s&\text{class}\\ \hline
+166&6&\beta_5\beta_1\beta_{6/3}\\
+180&4&\beta_1\beta_{11}\\
+196&4&\beta_2\beta_{11}\\
+230&2&\beta_{15/2}\\
+236&4&\beta_1\beta_{15/3}\\
+254&2&\beta_{18/8}\\
+270&2&\beta_{18/4}\\
+278&2&\beta_{18/2}\\
+300&4&\beta_5\beta_{15/3}
+\end{array}
+\]
+For $\beta_1,\beta_2,\beta_5$ use \cite[(1), p.~4349]{BS},
+and for $\beta_{11}$ the family $\beta_{9t+s}$ at $(t,s)=(1,2)$
+in \cite[p.~4350]{BS}. For $\beta_{6/3},\beta_{15/2},\beta_{15/3}$
+apply \cite[Theorem~5.1]{BS} to $9t+6$ at
+$(t,j)=(0,3),(1,2),(1,3)$. For $\beta_{18/j}$ apply the
+same theorem to $9t+9$, $t=1$, with $j=8,4,2$.
+This gives permanence of all the factors. No differential can
+enter filtration two or four. At filtration six the only possibility
+is a $d_5$ from filtration one, whose entire group is permanent
+by \cite[Theorem~5.3.7(a)]{R} since the prime is odd.
+
+For $174$ and $184$ use \cite[p.~4353 and Theorem~6.5]{BS}
+with $t=1$ and $i=3,4$. The images of
+$\beta_1^2\beta_{10}$ and $\beta_1^3\beta_{10}$ in
+$\pi_*\mathrm{tmf}_{(3)}$ are, up to sign,
+$\Delta^6\beta^3$ and $\Delta^6\beta^4$. Both are nonzero.
+Their stems follow from $|\beta_{10}|=154$.
+\end{proof}
+
+In particular the products for $180$, $236$ and $300$ also occur
+in the families of Carrick and Davies \cite{CD}. See Theorems A
+and B in the \href{https://arxiv.org/pdf/2410.02564v3\#page=4}{author
+version}. We include the multiplication checks to keep the calculation
+uniform.
+
+\section{Three-primary classes in stems 140 and 188}
+\label{sec:rank140}
+
+Lin, Wang and Xu announced exotic spheres in these dimensions
+\cite[slide~17, PDF p.~20]{WangSlides}. Here we give a calculation at the prime three.
+The argument uses one known differential and a small set of ranks and
+products on the second page. It does not use a table of higher
+differentials.
+
+\begin{theorem}\label{thm:rank140}
+In the $3$-local Brown--Peterson Adams--Novikov spectral sequence of the sphere,
+$E_\infty$ is nonzero in filtration four in each of stems 140 and 188.
+Both dimensions admit exotic spheres.
+\end{theorem}
+
+\paragraph{Notation and bounds.}
+Let $E_r(n,s)$ denote the group in stem $n$, filtration $s$ and hence
+internal degree $n+s$. Put $E=E_2$. Since all internal degrees are divisible
+by four, a differential $d_r\colon E_r(n,s)\to E_r(n-1,s+r)$ requires
+$r\equiv1\bmod 4$. In particular $E_5=E$.
+We use the product rule of \cite[Ch.~IV, Theorem~4.4 and p.~110]{BMMS}
+as in Section~1.
+At the prime three, \cite[Convention~12.1 and Theorem~12.2, p.~275]{BHS}
+give the strong finite-page line for the $BP$-synthetic sphere with
+slope $1/23$, intercept $15-14/23$ and torsion level $r=8$.
+Taking the connective sphere in \cite[Definition~11.2(4), p.~268]{BHS}
+gives the ordinary finite-page line. The $3$-local sphere is bounded
+below and $BP$-nilpotent complete \cite[p.~254]{BHS}. Thus
+\cite[Proposition~11.6, p.~269]{BHS} applies on page $r+2=10$,
+giving
+\[
+ E_{10}(n,s)=0 \qquad \text{for }s>14+\frac{n+9}{23}.
+\]
+In particular this excludes filtration at least $25$ in stems
+$139,187,207$. We also check filtration $25$ directly below.
+
+\paragraph{Finite calculation.}
+Write $a=\alpha_1$, $b=\beta_1$, $c=\beta_2$, $u=\beta_{3/3}$ and $T=ab^3$.
+Their bidegrees $(n,s)$ are respectively $(3,1)$, $(10,2)$,
+$(26,2)$, $(34,2)$ and $(33,7)$.
+The Toda differential is $d_5u=\lambda T$ for
+$\lambda\in\mathbb F_3^\times$ \cite[Table 1]{BS}.
+Here $u=j_*(j_3(v_2^3))$ by \cite[p.~4366]{BS}.
+The check in \texttt{products.py} gives $E(34,2)=\mathbb F_3$
+with \texttt{beta33} equal to twice its generator. A unit in
+the differential is absorbed in $\lambda$.
+Also $d_5a=d_5b=d_5c=0$ by the zero entries below.
+Here are the dimensions we need through filtration $21$.
+Every group listed is elementary abelian.
+\[
+\begin{array}{c|c|cccc}
+ n&\dim E(n,4)&\dim E(n-1,9)&\dim E(n-1,13)&
+         \dim E(n-1,17)&\dim E(n-1,21)\\ \hline
+ 140&2&1&2&0&0\\
+ 188&2&2&1&0&1
+\end{array}
+\]
+\[
+\begin{array}{c|l}
+ \dim E(n,s)& (n,s)\\ \hline
+ 0 & (2,6),\ (9,7),\ (25,7)\\
+ 1 & (74,10),\ (75,5),\ (105,11),\ (106,6),\ (143,9),\ (152,12)\\
+ 2 & (142,14),\ (144,4)\\
+ 3 & (153,7)
+\end{array}
+\]
+Choose generators $v,t,h_0,g$ of the first four one-dimensional groups,
+in the displayed order. The product checks are
+\begin{align*}
+ &uTt,\ u^2v \text{ linearly independent in } E(142,14),\\
+ &u^2t\ne0,\qquad aug\ne0,\qquad Th_0\ne0,\qquad b^3c^2h_0\ne0,\\
+ &T E(153,7)\ne0,\qquad Tb E(144,4)\ne0.
+\end{align*}
+The script \texttt{rank140.py} checks these statements from the
+$E$-page data. It multiplies by $a,b,c,u$ one at a time, takes the
+determinant for the first pair, and tests the final two linear maps
+on bases. Its largest internal degree is $208$.
+Additional checks in \texttt{products.py} give
+\[
+ E(139,25)=\langle ab^{11}c\rangle,\quad E(187,25)=0,\quad
+ E(207,25)=b^2E(187,21),
+\]
+where the first and third groups have order three. In particular
+$d_5(ub^8c)=\lambda ab^{11}c$ eliminates the first group on page six.
+
+\paragraph{A shared differential.}
+Let $d=d_5$. Both $u^2t$ and $aug$ span $E(143,9)$.
+The formula
+\[
+ d(u^2t)=2\lambda uTt+u^2 dt
+\]
+is nonzero, since $dt$ is a multiple of $v$ and the displayed pair is
+independent. Thus $d$ is injective on $E(143,9)$.
+Now $aT=0$ since $a$ has odd degree. Consequently
+$d(aug)=-au\,dg$ is nonzero, and $h=dg$ spans $E(105,11)$.
+In particular $dh=0$. Also $dE(144,4)=0$, since this image lies in the
+kernel of $d$ on $E(143,9)$.
+
+\paragraph{Stem 140.}
+The map $d$ out of $E(140,4)$ has rank at most one. Its kernel is
+nonzero. To exclude a $d_9$, consider
+\[
+ E(140,8)\xrightarrow{d}E(139,13)\xrightarrow{d}E(138,18).
+\]
+The first arrow is nonzero on $ug$ since $d(aug)\ne0$.
+The second is nonzero on $uh$ since $d(uh)=\lambda Th\ne0$.
+As the middle group has dimension two, $d^2=0$ forces exactness there.
+This leaves no possible target for any later differential by the
+dimension table and the bound above.
+
+\paragraph{Stem 188.}
+The identity
+\[
+ d(b^3c^2g)=b^3c^2h\ne0
+\]
+does two jobs. First, it shows that $d$ is nonzero on $b^2cg$, by
+multiplying by $bc$. Hence $d$ is injective on the line $E(152,12)$.
+It follows that $dE(153,7)=0$. Choose $z\in E(153,7)$ with $Tz\ne0$.
+Then $uz\in E(187,9)$ has $d(uz)=\lambda Tz\ne0$, so the kernel on
+this two-dimensional group has dimension at most one. The image of
+$d$ out of $E(188,4)$ is contained in this kernel and therefore has
+rank at most one.
+
+Second, $b^3c^2h$ spans $E(187,21)$, eliminating the target of $d_{17}$.
+To handle $d_9$, choose $y\in E(144,4)$ with $Tby\ne0$.
+Since $dy=0$, $d(uby)=\lambda Tby$ spans $E(187,13)$.
+The remaining targets vanish by the dimension table and the bound.
+
+In both cases filtration four precludes every incoming differential.
+Strong convergence \cite[Lemma 11.7]{BHS} gives a nonzero $3$-local
+stable stem. Both dimensions are four modulo eight, so the source
+of the stable $J$-homomorphism is zero by Bott periodicity. The
+Kervaire--Milnor criterion \cite[p.~2767]{BMQ} gives the asserted
+exotic spheres.
+
+\begin{proposition}\label{prop:208}
+$E_\infty(208,12)\ne0$ at the prime three.
+\end{proposition}
+\begin{proof}
+The following are elementary abelian groups, with dimensions
+as given by \texttt{products.py}.
+\[
+\begin{array}{c|rrrrrr}
+(n,s)&(208,12)&(209,7)&(209,3)&(207,17)&(207,21)&(234,14)\\\hline
+\dim E(n,s)&2&1&0&1&0&2
+\end{array}
+\]
+Multiplication by $\beta_2$ kills $E(209,7)$ and sends the
+two generators of $E(208,12)$ to $(1,1)$ and $(0,1)$ in
+$E(234,14)$. Since $\beta_2$ is permanent, the incoming $d_5$
+has zero image. There is no later incoming differential.
+The outgoing $d_5$ has rank at most one and the $d_9$ target
+vanishes. The $d_{13}$ target vanishes already on page six, since
+$E(207,25)$ is spanned by
+$b^2d_5(b^3c^2g)=d_5(b^5c^2g)$ by the argument in stem $188$.
+Every later target has filtration at least $29$ and vanishes by
+$14+(207+9)/23<25$ on page ten. At least one dimension survives.
+\end{proof}
+
+\section{A product in stem 284}
+\label{sec:284}
+
+Retain $a=\alpha_1$, $b=\beta_1$, $c=\beta_2$, $u=\beta_{3/3}$
+and $T=ab^3$. Put
+\[
+ Z=e(281,7,2),\qquad Y=e(284,8,0).
+\]
+The generator names refer to the resolution in Section~\ref{sec:bpres}.
+The proof uses only a few entries of $d_5$. In particular there
+is no assumption that the entire differential is determined by
+the product rule.
+
+\begin{theorem}\label{thm:284}
+The class $Z$ survives and $aZ$ spans the nonzero line
+$E_\infty(284,8)$ generated by $Y$. In particular the $284$-stem has a nonzero
+$3$-primary element.
+\end{theorem}
+
+\paragraph{Linear consequences of the product rule.}
+Choose $\epsilon\in\{1,-1\}$ so that the rescaled differential
+$D=\epsilon d_5$ satisfies $Du=T$. This is possible by
+the Toda differential above, and preserves ranks, kernels and
+images. In the range used below, $s\ge2$ for every source and
+all groups with $s\ge7$ are killed by three, as checked from
+the cyclic orders. Thus all differential variables take values
+over $\mathbb F_3$, even when a source generator has higher order.
+Put
+\[
+ D_{n,s}[l,i]=[e(n-1,s+5,l)]\,D e(n,s,i),
+\]
+where the brackets mean the coefficient of that generator.
+For a multiplier $p\in\{a,b,c,u\}$ of filtration $q$, write
+$M_p$ for its left multiplication. For each generator $x$ the
+equations used are the coordinates of
+\begin{equation}\label{eq:lin}
+ D(M_p x)-(-1)^q M_p(Dx)-\mathbf1_{p=u}M_T x=0.
+\end{equation}
+Indeed $a,b,c$ are permanent, and $q$ has the parity of the
+stem because the internal degree is even. In the first term we
+may reduce coordinates modulo three, since $D$ takes values in
+groups killed by three. In the computation of $M_T$, each further
+factor kills multiples of three, so reducing intermediate coordinates
+is valid as well.
+
+The ranks in the argument also admit a check independent of the
+choice between left and right multiplication. If the stored operators
+were right multiplication they would have the form
+$M'_p x=(-1)^{qs}M_p x$ on filtration $s$, by graded commutativity.
+In particular $M'_T x=(-1)^s M_T x$. Set $D'x=(-1)^sDx$.
+Since $D$ raises filtration by five,
+\[
+ D'(M'_p x)-(-1)^q M'_p(D'x)-\mathbf1_{p=u}M'_T x
+ =(-1)^{s+q+qs}\bigl(D(M_p x)-(-1)^q M_p(Dx)
+                         -\mathbf1_{p=u}M_T x\bigr).
+\]
+Here $s+q+qs\equiv s+q(s+5)\pmod2$, and $q=2$ for $u$.
+Thus the certificate in the stored coordinates still applies,
+with a common sign on each differential matrix. We have $D'u=T$
+and $(D')^2=-D^2=0$. Kernels, images and ranks are unchanged,
+and $aZ$ changes only by a sign.
+
+Here are the twelve consequences we use. Each tuple in the right
+column means $(l,i,D_{n,s}[l,i])$. Indices start at zero.
+\[
+\begin{array}{c|l}
+(n,s)&(l,i,\text{value})\\ \hline
+(285,3)&(0,0,0)\\
+(281,7)&(0,2,0),\ (1,2,0)\\
+(281,11)&(0,0,2)\\
+(280,16)&(2,1,1),\ (3,1,0),\ (3,2,1)\\
+(281,15)&(0,0,2),\ (2,0,0),\ (2,2,2)\\
+(280,20)&(0,0,2)\\
+(281,19)&(0,0,2)
+\end{array}
+\]
+The certificate \texttt{check/bp/rank284.txt} is a list of
+linear combinations of \eqref{eq:lin} for these assertions.
+A header names the input generator, output generator and claimed
+coefficient. Each indented line gives a coefficient, multiplier,
+input $x$ and output coordinate for \eqref{eq:lin}. Expand that
+coordinate using the two product matrices, retaining the constant
+term. Add the indicated multiples and reduce modulo three. The
+answer must be exactly the asserted variable minus its claimed
+value, with all other variables canceled. The program
+\texttt{rank284.py} checks all twelve identities using $207$
+distinct equations, and verifies the data
+\[
+\begin{array}{c|rrrrrrr}
+ (n,s)&(285,3)&(284,8)&(281,7)&(280,12)&(280,16)&(280,20)&(280,24)\\\hline
+ \dim_{\mathbb F_3}(E(n,s)/3)&1&1&3&2&3&3&1
+\end{array}
+\]
+together with $aZ=Y$, $bE(285,3)=0$ and
+$bY=e(294,10,0)\ne0$. In particular the first column of this
+dimension table counts cyclic summands, without assuming exponent
+three there.
+
+\paragraph{A consistency check.}
+The script also generates all nonzero scalar equations
+\eqref{eq:lin} for $s\ge2$, $s+q+5\le25$ and
+$n+s+|p|+q+4\le304$, where $|p|$ is the stem of $p$.
+The $5{,}272$ equations involve $2{,}178$ coordinates.
+The coefficient and augmented matrices both have rank $2{,}136$
+over $\mathbb F_3$. The script eliminates the largest remaining
+variable in lexicographic order of the two generator names,
+sets free coordinates to zero, solves for the pivots and checks
+every original equation. Imposing $D_{285,3}[0,0]=1$ instead
+of its forced value $0$ yields a contradiction.
+
+The resulting linear solution has ten nonzero entries in its
+square when extended by zero to coordinates absent from the
+system. For a second witness change just the entries $D_{275,5}[0,1]$, $D_{285,7}[2,3]$,
+$D_{291,9}[0,1]$, $D_{291,9}[1,1]$ to $1,1,2,2$ respectively.
+The script rechecks
+every linear equation and verifies all $1{,}217$ coordinates of
+the square for $2\le s\le15$ and $n+s\le296$. Neither witness
+is used to identify the differential. The actual $D$ satisfies
+\eqref{eq:lin}, hence the twelve certified identities, and
+squares to zero by the spectral sequence axioms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:284}]
+The first two rows of differential values imply $DZ=0$
+and $Y\notin\operatorname{im}D$. The latter also follows directly
+by multiplying a proposed incoming differential by $b$ and using
+the two product checks above. Since $a$ is permanent,
+$Y$ is a cycle and $Z$ cannot itself be a boundary.
+
+The next possible targets for $Z$ have stem $280$. Their
+dimensions and lower bounds on incoming and outgoing ranks
+at $d_5$ are
+\[
+\begin{array}{c|rrr}
+s&\dim E(280,s)&\text{incoming}&\text{outgoing}\\ \hline
+16&3&1&2\\
+20&3&2&1\\
+24&1&1&0
+\end{array}
+\]
+by the remaining rows of the certificate. For the two rank-two
+claims the displayed entries specify triangular minors with nonzero
+diagonals. Since $D^2=0$, all three target groups vanish on $E_6$.
+At filtration at least $28$ the bound $14+(280+9)/23<27$
+excludes every target on $E_{10}$. Thus $Z$ cannot support
+a later differential. Neither $Z$ nor $Y$ can be hit from $E_9$
+onwards by filtration, and $Y$ supports no differential by the
+product rule. Convergence proves the assertion.
+\end{proof}
+
+\section{Some low-filtration products at two}
+\label{sec:lowproducts}
+
+Use the classical mod-two Adams spectral sequence. Its second
+page for the sphere is $\operatorname{Ext}_{\mathcal A}
+(\mathbb F_2,\mathbb F_2)$, and it converges to the 2-completed
+stable stems since the sphere is connective of finite type
+\cite[Theorem~2.1.1]{R}. Here $\mathcal A$ is the mod-two
+Steenrod algebra. As in Section~1, the second-page product
+is the Ext product \cite[Ch.~IV, Theorem~4.4 and Corollary~4.5]{BMMS}.
+
+\begin{proposition}\label{prop:lowproducts}
+The following stable products are nonzero and give exotic spheres
+in the indicated dimensions.
+\[
+\begin{array}{c|ccccccccc}
+ n&144&158&160&168&192&256&264&276&288\\ \hline
+ &\eta_4\eta_7&\theta_4\eta_7&\eta_5\eta_7&
+ \{f_1\}\eta_7&\eta_6^3&\eta_8&\eta_3\eta_8&\bar\kappa\eta_8&\eta_5\eta_8
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+The \href{https://arxiv.org/pdf/1708.06854v4\#page=48}{authors'
+version, pp.~48--49}, of \cite{BHHM} credits Zhouli Xu for the
+entries $158,160,168,192$.
+Take $\eta_j$ detected by $h_1h_j$, $\theta_4$ by $h_4^2$,
+$\{f_1\}$ by $f_1$ and $\bar\kappa$ by $g$.
+For these choices use \cite[Theorem~3.4.4(b) and Table~A3.3,
+pp.~371--372]{R}. All the subscripts $j$ are at least three.
+In stem 40 the table distinguishes $f_1$ from $h_1^2h_3h_5$,
+and the test in Lemma~\ref{lem:low_ext} allows either representative
+of the nonzero coset modulo that line.
+That lemma computes all nine nonzero products in Ext and
+shows that a class in stem one larger and filtration at least
+two lower cannot hit any of them. The product rule excludes
+outgoing differentials because the indicated factors are permanent.
+The resulting nonzero homotopy classes have filtration at most six.
+
+In the range $140\le n\le300$, every element of the stable image
+of $J_n$ has mod-two Adams filtration at least $56$.
+Indeed \cite[Lemma~10.18, pp.~263--264]{BHS} with $m=128$,
+$k=300$ gives the bound
+\[
+ h(127)-\lfloor\log_2(301)\rfloor+1=63-8+1=56
+\]
+for the composite of a $300$-skeleton of
+$\Sigma^\infty O\langle 127\rangle$ with the reduced $J$-map.
+Here $h$ counts positive integers at most its argument congruent
+to $0,1,2,4$ modulo eight. Since $n>127$, every class of
+$\pi_n SO$ lifts to the connected cover. The stable class of its
+suspension lifts through the skeleton as the cofiber has cells
+only in dimensions at least $301$. Composing gives its $J$-image
+by adjunction. Precomposing a lift through an Adams tower preserves
+the lower bound on filtration.
+Thus none of the nine classes is in the image, including in
+dimensions divisible by eight where $\pi_n SO$ has order two.
+The opening criterion now applies. For $158$ we use also the
+vanishing of the Kervaire invariant there.
+\end{proof}
+
+\begin{proposition}\label{prop:mah}
+There are exotic spheres in dimensions $176$ and $280$.
+\end{proposition}
+\begin{proof}
+We use only the nonvanishing assertion of
+\cite[Theorem~1, p.~23]{Mah79}, in the range also stated in
+\cite[Theorem~5.4.10]{R}. Use the indexing of the latter source.
+For \(j=7,8\) and \(1<k<2^{j-4}\), let \(\rho_k\)
+generate the 2-primary stable image of \(J\) in degree \(8k-1\).
+For the choice of \(\eta_j\in\pi^S_{2^j}\) in Mahowald's theorem,
+\[
+ 0\ne\eta\rho_k\eta_j\in(\pi^S_n)_{(2)},
+ \qquad n=2^j+8k .
+\]
+In the statement of \cite[Theorem~1]{Mah79} this \(\rho_k\) is
+indexed by \(k-1\), with degree \(8(k-1)+7\).
+The class \(\eta_j\) is specified on p.~26 there.
+Take $(j,k)=(7,6),(8,3)$ respectively. These choices
+satisfy both versions of the bound.
+
+For clarity, the composition uses a class in the image of \(J\),
+so we must check the quotient in the target degree.
+All three positive-degree factors have 2-local Adams--Novikov
+filtration at least one. Indeed, the stable stems in positive
+degrees are finite \cite[Theorems~1.1.4 and 1.1.8]{R},
+whereas \(BP_*\) is torsion-free \cite[Theorem~4.1.12(c)]{R}.
+Thus each factor lifts to
+the fiber \(I\) of \(S^0_{(2)}\to BP\).
+Smashing these lifts factors the product through
+\(I^{\wedge3}\), giving filtration at least three
+\cite[Definition~3.5, p.~104]{BMMS}.
+In positive degree \(n=8m\), the stable image of \(J\)
+has order two \cite[Theorems~1.1.11 and 1.1.13]{R}.
+Its generator has Adams--Novikov filtration exactly two, detected
+by \(\alpha_1\bar\alpha_{4m}\)
+\cite[Theorem~5.3.7(b) and (5.3.8)]{R}.
+Hence the nonzero product has nonzero image modulo \(J\).
+The Kervaire--Milnor criterion \cite[p.~2767]{BMQ} gives
+the desired spheres since \(4\mid n\) and \(n\ge8\).
+\end{proof}
+
+\section{A product in stem 240}
+\label{sec:240}
+
+The product below occurs in \cite[Tables 1 and 2]{CDpre}.
+We give a proof using the first three stages of the spherical
+Brown--Peterson resolution.
+
+\begin{theorem}\label{thm:240}
+At the prime two, let \(D\in\pi_{192}\mathrm{tmf}\) map to the modular
+form \(\Delta^8\).
+Choose \(x\in(\pi^S_{200})_{(2)}\) mapping to
+\(\epsilon D\) in \(\mathrm{tmf}\). Such a choice exists and
+every such choice satisfies
+\[
+                 x\bar\kappa^2\ne 0
+                 \quad\text{in }(\pi^S_{240})_{(2)}.
+\]
+This product lies outside the stable image of \(J\). In particular
+there is an exotic sphere in dimension \(240\).
+\end{theorem}
+
+Put \(n=240\). The image of \(\pi_{192}\mathrm{tmf}\) in
+integral modular forms contains \(3\Delta^8\) by
+\cite[Theorem 3.7, p.~4271]{BuS}, since \(24/\gcd(24,8)=3\).
+Thus \(D\) exists after localization at two. Write \(\epsilon\)
+for the unique nonzero torsion class in \(\pi_8\mathrm{tmf}\).
+It is the black dot in \cite[Figure 1, with legend on p.~2766]{BMQ},
+so a power of the class \(c_4\) there kills it. The same power
+kills \(\epsilon D\) for every such \(D\). Since \(200\) is
+\(8\bmod 24\), \cite[Theorem 1.2(3)]{BMQ} supplies \(x\).
+
+\subsection{A short piece of the sphere tower}
+
+Write \(S\) for the \(2\)-local sphere and
+\(S_s=\operatorname{fib}(S\to BP)^{\wedge s}\) for its canonical
+Adams tower, with \(S_0=S\).
+Then
+\[
+                   \pi_n S_3\longrightarrow\pi_n S
+                   \quad\text{is injective.}
+\]
+Indeed, filter the cofiber \(S/S_3\) by its three layers. In degree
+\(n+1\) the layers at filtrations zero and two are zero on \(E_1\),
+since their internal degrees are odd and \(BP_*BP\) and \(BP_*\)
+are even and polynomial \cite[Theorems 4.1.18--19]{R}.
+The middle \(E_2\)-term is exactly
+\(\operatorname{Ext}^{1,n+2}_{BP_*BP}(BP_*,BP_*)\), as both
+adjacent \(d_1\)'s are retained. This is the only possible
+associated graded group in that stem. It is cyclic of order two
+by \cite[Theorem~5.2.6(c,d)]{R}. Its generator is a permanent
+cycle on the sphere by \cite[Theorem~5.3.7(b)]{R}, since
+\(t=(n+2)/2=121\equiv1\bmod 4\). We use only permanence in
+bidegree \((1,2t)\), hence in stem \(2t-1=241\), as in
+\cite[(5.3.8)]{R}. The printed \(8t-1\) beside \(\mu_{2t-1}\)
+in that theorem is inconsistent with this bidegree.
+The spherical representative therefore maps to a generator
+of \(\pi_{n+1}(S/S_3)\), by
+naturality for the projection to this finite tower. The long
+exact sequence gives injectivity.
+
+\subsection{Comparison of lifts}
+
+Let \(E\) be Morava \(E\)-theory for \(y^2+y=x^3\) over
+\(\mathbb F_4\) and \(G=G_{48}\) its extended automorphism group.
+This supersingular curve is defined over the prime field, as
+required in \cite[(1.1)]{BG}.
+Within this section put \(R=E^{hG}\). We use the ring maps
+\[
+ \mathrm{tmf}_{(2)}\longrightarrow\mathrm{TMF}_{(2)}
+ \longrightarrow R
+\]
+given by restriction. First take the connective cover map
+\(\mathrm{tmf}\to\mathrm{Tmf}\) and then restrict global sections
+to the open substack of smooth curves
+\cite[Theorem 2.7(1) and the definitions below it]{Mat},
+\cite[\S4.1, pp.~595--596]{BOSS}.
+The second arrow restricts the sheaf of ring spectra to the
+formal supersingular locus with \(G\)-cover \(\operatorname{Spf} E\)
+\cite[\S4.5, pp.~601--602]{BOSS}.
+The composite to \(E\) evaluates the modular form of a class on
+the universal deformation, by restriction of the homotopy sheaves.
+Consequently the edge image \(D_0\in H^0(G,E_{192})\) of \(D\)
+is a unit in \(H^0(G,E_*)\), since the discriminant of a smooth
+elliptic curve is invertible. Here \(\Delta\) is the integral
+discriminant, normalized as in \cite[(4.9)]{BOSS}.
+
+First consider the \(K(2)\)-local \(E\)-Adams tower
+\[
+ A_s=L_{K(2)}(R\wedge I^{\wedge s}),\qquad
+ I=\operatorname{fib}(S\to E).
+\]
+By \cite[Construction 2.2 and Proposition 2.14]{MNN}, in local
+spectra \(R/A_s\) for \(s\ge1\) is the \((s-1)\)-st partial totalization of the
+cobar object for \(E\) tensored with \(R\). Tensoring preserves this
+finite limit, computed by a punctured cube in that proof.
+Its spectral sequence has \(E_2^{s,t}=H^s(G,E_t)\) and abuts to
+\(\pi_{t-s}R\) by \cite[Remark 1.26, Proposition 1.27, Lemmas
+1.28--1.29 and Remark 1.30]{BG}. Indeed, the completed \(E\)-homology
+of \(R\) is the module of continuous functions on \(\mathbb G_2/G\)
+with values in \(E_*\). It is pro-free and even by \cite[(1.16) and
+p.~926]{BG}, so \(K(2)_*R\) is even.
+
+For products we use the skeletal filtration of the homotopy fixed
+points. With \(EG\) the free bar construction put
+\[
+ R_s=\operatorname{fib}\bigl(R\longrightarrow
+       F_G((\mathrm{sk}_{s-1}EG)_+,E)\bigr),\qquad R_0=R .
+\]
+Here \(F_G\) denotes the equivariant function spectrum. There are maps
+\(A_s\to R_s\) over \(R\). Indeed the map from the augmented
+cobar object to the homogeneous group cochains in degree \(q\)
+takes values at \((g_0,\ldots,g_q)\) by acting on the \(q+1\)
+copies of \(E\) by \(g_0,\ldots,g_q\), evaluating \(R\to E\),
+and multiplying. Here \(R\) has trivial \(G\)-action, and the limit
+cone for \(R=E^{hG}\) supplies the coherently equivariant
+evaluation.
+Insertion of units and multiplication give
+compatibility with the cosimplicial operators. The partial totalizations
+of these group cochains are maps out of the corresponding skeleta. The induced map on
+second pages is restriction and evaluation at the identity coset,
+the Shapiro isomorphism of \cite[Proposition 1.27 and Lemmas 1.28--1.29]{BG}.
+Thus the detectors of \cite[\S2]{BG} carry over, by mapping their
+lifts into this tower. The same comparison is natural for restriction
+to \(C_2\).
+
+Choose a cellular equivariant approximation to the diagonal
+of \(EG\) into its square, and likewise into its cube.
+Such approximations are made one orbit of free cells at a time.
+A cell of dimension less than \(a+b\) maps into products of
+cells with first dimension less than \(a\) or second dimension
+less than \(b\). Multiplication on \(E\) therefore gives a pairing
+\(R_a\wedge R_b\to R_{a+b}\), and similarly for three factors.
+Use the same diagonal at all cutoffs. Thus projecting a product
+amounts to multiplying the projected lifts. On cellular chains
+the diagonal lifts the augmentation diagonal on the
+free resolution. It gives the cup product since the tensor
+of two such resolutions over \(\mathbb Z\) resolves
+\(\mathbb Z\), and the chain lift is unique up to homotopy.
+The boundary formula for products of relative cells gives the
+Leibniz rule for differentials.
+This argument requires no connectivity of \(E\).
+
+A lift to \(\pi_n R_{10}\) whose leading class is nonzero on
+\(E_9\) projects nontrivially to \(\pi_n R_3\).
+Indeed, if it dies in \(R_3\), it dies also in \(R_2\). Thus the
+leading representative in \(\pi_n(R_{10}/R_{11})\) maps to zero
+in \(\pi_n(R_2/R_{11})\). The kernel of this map is precisely the
+denominator on \(E_9\) by the exact couple formula of
+\cite[Ch.~IV, Definition~3.1, p.~102]{BMMS} with \(s=10\),
+\(r=9\), \(s-r+1=2\). The formula applies to any tower, replacing
+it by a tower of CW inclusions if necessary.
+
+Since the zero-skeleton of \(EG\) is \(G\), we have
+\(R_1=\operatorname{fib}(R\to E)\). The complex orientation of
+\(E\) and the retract of \(MU_{(2)}\) give a map \(BP\to E\)
+extending the unit \cite[p.~921]{BG},
+\cite[Theorem 4.1.12 and Lemma 4.1.13]{R}. Thus there is a map
+\(S_1\to R_1\) over \(S\to R\). Each of our three sphere
+factors lifts to \(S_1\), being torsion with \(BP_*\) torsion-free.
+Its image in \(R_1\) is the unique lift of its image in \(R\),
+since these three degrees are even and \(\pi_{\rm odd}E=0\).
+Multiplying the three images is the same as sending the smash
+of the original lifts under \(S_3=S_1^{\wedge3}\to R_1^{\wedge3}
+\to R_3\).
+
+Use the spherical classes \(\epsilon\) and \(\bar\kappa\) with
+the detectors of the same names in bidegrees \((2,10)\) and
+\((4,24)\) from the table preceding \cite[Theorem 2.15]{BG}.
+The spherical \(\epsilon\) has nonzero image in \(R\), so its
+image in \(\mathrm{tmf}\) is necessarily the torsion class
+specified above. Choose corresponding lifts to \(R_2,R_4\).
+The leading representatives in filtration four can differ by
+incoming \(d_3\)-boundaries, which do not affect the product on
+\({E}_9\).
+Multiplying the first lift by the image of \(D\) gives a
+lift of the image of \(x\). By uniqueness at \(R_1\), the product
+constructed in \(R_3\) is the projection of the product of these
+lifts in \(R_{10}\). It remains to check that
+\[
+          \epsilon\bar\kappa^2D_0
+          \in H^{10}(G,E_{n+10})
+\]
+is nonzero through \(E_9\).
+
+\subsection{The first three possible differentials}
+
+This class is nonzero on \(E_2\) by \cite[Remark 2.16(2)]{BG},
+since multiplication by \(\bar\kappa\) is an isomorphism in
+positive cohomological degrees. It has an actual tower lift,
+so there are no outgoing differentials. The coefficient groups
+are even, leaving the following sources for incoming
+differentials before \(E_9\).
+\[
+\begin{array}{c|ccc}
+r&3&5&7\\ \hline
+(s,t)&(7,n+8)&(5,n+6)&(3,n+4)
+\end{array}
+\]
+Use \cite[Theorem 2.15]{BG}, with
+\(j=c_4^3/\Delta\).
+The first and third sources vanish already on \(E_2\).
+Dividing the first by \(\bar\kappa\) reduces both to
+cohomological degree three with internal degrees \(8,4\bmod24\).
+The degree-three products of \(\eta,\mu\), and the class
+\(\eta\kappa\), have internal degree \(2\bmod4\).
+The other possibilities are \(\nu^3=\eta\epsilon\)
+and \(\nu\kappa\), which have internal degrees \(12,20\bmod24\)
+and are annihilated by \(c_4,c_6\).
+
+The middle group is generated over \(\mathbb F_2[[j]]\) by
+\(\mu\bar\kappa\Delta^{9}\). Indeed, after dividing by
+\(\bar\kappa\), use \(\Delta\)-periodicity to reduce to
+\(H^1(G,E_6)\). Terms with \(\eta\) reduce to multiples of
+\(\mu\) by \(c_6\eta=c_4\mu\), and the degree excludes \(\nu\).
+Restriction to \(C_2=\{\pm1\}\) is injective on this group.
+To check it, use \cite[(2.6), (2.13)--(2.14)]{BG} and write
+\(a\) for their class \(\alpha\) in bidegree \((1,2)\).
+Positive filtration over \(C_2\) has coefficients
+\(\mathbb F_4[[u_1]][u^{\pm2}]\) on powers of \(a\), where
+\(|u|=-2\). There \(\eta=u_1a\), \(\mu=v_1^2\eta\),
+\(c_4=v_1^4\) and \(v_1=u_1u^{-1}\) modulo two.
+The relation \(c_4\bar\kappa=\Delta\eta^4\) gives
+\(\bar\kappa=\Delta u^4a^4\) on restriction, by cancellation
+of \(u_1^4\). Thus the generator restricts nontrivially.
+The image of \(j\) has \(u_1\)-adic valuation twelve, proving
+the claimed injectivity also for power series.
+
+The calculation preceding \cite[Proposition 2.8]{BG} gives
+\(d_3(u^{-2})=\rho u_1a^3\) for a unit
+\(\rho\in\mathbb F_4[[u_1]]^\times\). Also \(a^3\) detects
+\(\nu\), so \(d_3(a)=0\) by injectivity of multiplication by
+\(a^2\) in positive filtration. Permanence of \(\eta\)
+then gives \(d_3(u_1)=0\). The derivation vanishes on the
+degree-zero coefficient ring, since its target is killed by two
+and every series modulo two is a square plus \(u_1\) times a
+square. Consequently \(d_3\) is injective on
+\[
+ H^5(C_2,E_{n+6})
+   =\mathbb F_4[[u_1]]\,(u^{-2})^{59}a^5,
+\]
+as \(59\) is odd. By restriction the middle source
+therefore vanishes by \(E_5\).
+
+This proves the claimed nonvanishing through \(E_9\).
+The product in \(\pi_n R_3\), and hence the product in
+\(\pi_n S_3\), is nonzero. Injectivity into \(\pi_n S\)
+proves nonvanishing in the stable stem.
+
+Our product has Adams--Novikov filtration at least three, as
+witnessed by its lift to \(S_3\). The stable image
+of \(J\) in this degree has order two with its unique nonzero
+class in filtration two, by
+\cite[Theorems 1.1.11, 1.1.13, 5.3.7(b) and (5.3.8)]{R}.
+The Kervaire--Milnor criterion \cite[p.~2767]{BMQ} applies
+since \(n\) is a positive multiple of eight. This proves
+Theorem~\ref{thm:240}.
+
+\section{The dimension count}
+\label{sec:coverage}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:204} gives a nonzero $2$-primary class in
+dimension $204\equiv4\bmod8$, where the stable $J$-homomorphism
+has zero source. Theorems~\ref{thm:216} and~\ref{thm:284}
+give nonzero $3$-primary classes, and in those even dimensions
+the image of $J$ has no odd torsion.
+All three dimensions are divisible by four. Thus the isomorphism
+$\Theta_n\cong\pi_n^S/\im J_n$ in the opening criterion preserves
+the asserted primary parts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+For odd $n$ in this interval the result is the published
+odd-dimensional classification summarized in \cite[p.~2767]{BMQ}.
+For even $n$, Corollary 1.5 of \cite{BMQ} applies to all
+$n\ge8$ in 53 residues modulo 192. This gives 43 dimensions
+in our range, namely
+\[
+\begin{gathered}
+142,146,148,150,154,156,162,164,170,178,186,194,198,200,202,\\
+206,210,212,214,218,220,224,226,232,234,238,242,244,246,250,\\
+252,258,260,262,266,272,274,282,290,292,294,296,298 .
+\end{gathered}
+\]
+At the prime five we use the following entries of
+\cite[Table A3.5, p.~374]{R}, which gives stable homotopy
+excluding the image of $J$.
+\[
+\begin{array}{c|ccccccccc}
+ n&152&172&182&190&222&228&248&268&286\\\hline
+ &\beta_1^4&\beta_1\beta_3&\beta_4&\beta_1^5&
+ \beta_{5/2}&\beta_1^6&\beta_1^3\beta_3&\beta_2\beta_4&
+ \beta_1^4\beta_3
+\end{array}
+\]
+The degree convention here is $|\beta_{i/j}|=48i-8j-2$.
+All nine give exotic spheres by the odd-primary criterion.
+The remaining 29 even dimensions are accounted for as follows.
+\[
+\begin{array}{ll}
+\text{Result}&\text{Dimensions}\\\hline
+\text{Theorem~\ref{thm:main}}&204,216,284\\
+\text{Proposition~\ref{prop:lowproducts}}&144,158,160,168,192,256,264,276,288\\
+\text{Proposition~\ref{prop:mah}}&176,280\\
+\text{Proposition~\ref{prop:other3}}&166,174,180,184,196,230,236,254,270,278,300\\
+\text{Theorem~\ref{thm:rank140}}&140,188\\
+\text{Proposition~\ref{prop:208}}&208\\
+\text{Theorem~\ref{thm:240}}&240
+\end{array}
+\]
+The rows from Propositions~\ref{prop:other3} and~\ref{prop:208}
+use the odd-primary criterion again. The partition of the $81$
+even integers and the degrees in the prime-five row are also
+checked in \texttt{coverage.py}.
+\end{proof}
+
+\paragraph{Consequence through dimension 300.}
+For \(5\le n<140\), the odd exceptions in \cite[p.~2767]{BMQ}
+are \(5,61\), and the even exceptions are \(6,12,56\).
+Consequently Theorem~\ref{thm:range} gives
+the following exact list. For \(5\le n\le300\), every smooth
+homotopy \(n\)-sphere is diffeomorphic to \(S^n\) if and only if
+\(n\in\{5,6,12,56,61\}\).
+This verifies \cite[Conjecture~1.7]{IWX} through dimension 300,
+with smooth structures taken up to diffeomorphism
+\cite[\S1.4]{IWX}.
+
+\appendix
+
+% Requires amsmath, amssymb and the manuscript's lemma and proof environments.
+\section{A finite calculation in the mod-two Steenrod algebra}
+\label{sec:204_ext}
+
+\begin{lemma}\label{lem:204_ext}
+Write $E(n,s)=\operatorname{Ext}_{\mathcal A}^{s,n+s}
+(\mathbb F_2,\mathbb F_2)$ for the classical mod-two Adams $E_2$-term.
+The class $x=x_{76,6}$ is the unique nonzero class of $E(76,6)$. We have
+\[
+\begin{aligned}
+ E(80,s)&=0 \quad (s\leq 3),&
+ E(124,4)&=E(125,3)=0,\\
+ E(205,s)&=0 \quad (s\leq 6,\ s\ne 5),&
+ E(207,8)&=0,\\
+ \dim E(205,5)&=1,&
+ h_1^2 E(205,5)&=0,\\
+ h_1 E(78,7)&=0,&
+ E(3,2)&=\mathbb F_2\{h_0h_2\}.
+\end{aligned}
+\]
+Also $h_1^3h_7 x\ne0$, $h_0h_5^2\ne0$, $h_0h_6^2\ne0$ and $h_5^4=0$.
+\end{lemma}
+
+\begin{lemma}\label{lem:low_ext}
+Let $g$ and $d_0$ be the unique nonzero classes of $E(20,4)$ and
+$E(14,4)$, respectively, and let $f_1$ be any class of $E(40,4)$
+outside the span of $h_1^2h_3h_5$. In each row the displayed product is
+nonzero in $E(n,s)$ and $E(n+1,j)=0$ for $0\le j\le s-2$.
+\[
+\begin{array}{c|c|l}
+ n&s&\text{product}\\ \hline
+144&4&h_1^2h_4h_7\\
+158&4&h_1h_4^2h_7\\
+160&4&h_1^2h_5h_7\\
+168&6&h_1f_1h_7\\
+192&6&h_1^3h_6^3\\
+256&2&h_1h_8\\
+264&4&h_1^2h_3h_8\\
+276&6&h_1h_8g\\
+288&4&h_1^2h_5h_8
+\end{array}
+\]
+In addition $d_0h_6^2$ and $h_1d_0h_6^2$ are nonzero, with
+\[
+\begin{aligned}
+ E(141,j)&=0\quad(j\le2),&
+ E(141,3)&=\mathbb F_2\{h_3^2h_7\},\\
+ E(141,4)&=\mathbb F_2\{h_0h_3^2h_7\},&
+ E(142,5)&=\mathbb F_2\{h_0^3h_4h_7\}.
+\end{aligned}
+\]
+The products $h_1h_3^2h_7$, $h_0^2h_3^2$ and $h_4h_6^2$ vanish.
+\end{lemma}
+
+\begin{proof}[Proof of Lemmas~\ref{lem:204_ext} and~\ref{lem:low_ext}]
+We give the finite calculation, including its reduction to linear algebra.
+The executable source is \texttt{check/ext/check.cpp}. No chart or
+precomputed resolution is needed. Work at finite internal degree
+$t=n+s$, where we may compute Ext using graded right comodules over
+the dual Steenrod algebra. Only stem zero occurs at $s=0$.
+
+\paragraph{Algebra and filtration}
+
+Write \(k=\mathbb F_2\). The only algebra input is Milnor's description of the
+Steenrod dual, \emph{The Steenrod algebra and its dual}, Ann.\ of Math.\ 67 (1958),
+Appendix~1 \cite{Milnor}. In a right coaction convention the polynomial generators satisfy
+\[
+ \mathcal A_*=k[\xi_1,\xi_2,\ldots],\qquad
+ |\xi_i|=2^i-1,\quad
+ \Delta \xi_i=\sum_{a=0}^i \xi_{i-a}^{2^a}\otimes \xi_a,\quad \xi_0=1.
+\]
+Indeed the coproduct follows by comparing coefficients in the iterated coaction on
+the degree-one class \(u\) of real projective space, working on finite
+skeleta in each required degree,
+\({u\mapsto\sum_{i\ge0}u^{2^i}\otimes \xi_i}\). These generators give the Hopf algebra
+of the classical mod-2 Adams \(E_2\) for the sphere. The indices on \(h_j\) mean that
+it is represented by the primitive \(\xi_1^{2^j}\).
+
+Call \(\xi_i^{2^j}\) a bit, indexed by \((i,j)\), and order bits by decreasing \(j\),
+then increasing \(i\). A monomial \(b\) in \(\mathcal A_*\) is uniquely a product of
+distinct bits by binary expansion of each exponent. Let \(p(b)\) be their count. Give
+a bit the filtration \(2i-1\), and write \(m(b)\) for the sum of its bit filtrations.
+A nontrivial split of a bit in the coproduct lowers total \(m\) by one. A binary
+carry in a product lowers \(m\) by \(2i-1\) and the count by one.
+
+\paragraph{Resolution and recursion}
+
+Let \(V\) be the polynomial algebra in formal letters \(e_{i,j}\) with the same
+internal degrees and filtrations as the bits. Its length grading counts letters, with
+repetitions. Use the cofree right comodules \(C^s=V^s\otimes\mathcal A_*\), with
+coaction on the last factor, augmented by \(k\to C^0\), \(1\mapsto1\otimes1\). The
+differential is given by a linear operation \(P\) on pairs of monomials, increasing
+the first length by one and preserving total internal degree:
+\[
+ D(v\otimes b)=\sum_{(a,c)\in\Delta b} P(v,a)\otimes c.
+\]
+Here and below the sum means that we take the indicated summand for every term
+\(a\otimes c\) in the coproduct, with multiplicities taken modulo two. The projected
+differential on primitive elements is \(d(v)=P(v,1)\).
+
+If \(v\) is empty or \(b\) has a bit no later than the first letter of \(v\), set
+\(P(v,b)=v e_b\) for a single bit \(b\), and set \(P(v,b)=0\) otherwise. In the
+remaining case let \(v=e_y u\) with first bit \(y\). Put
+\[
+ P(v,b)=\sum_{(a,c)\ne(y,b)}P(P(u,a),c),
+ \qquad (a,c)\text{ runs through }\Delta(yb).
+\]
+There is a single omitted term because \(y\) precedes every bit of \(b\). The split
+with \(a=y,c=b\) requires no carries or internal splits by filtration, and such a
+split is unique.
+
+We justify the recursion by induction ordered first by \(m(v)+m(b)\), then by length
+of \(v\). The output never raises filtration and its component of unchanged
+filtration is exactly \(v e_b\) when \(b\) is a single bit, zero otherwise. For the
+inner call in the formula the length decreases. Every outer call is lower in total
+filtration unless the coproduct term has no drop and the inner term also has no drop.
+In that case \(a\) is a single bit distinct from \(y\), so \(c\) contains \(y\) and
+the outer call is a base case. It contributes in unchanged filtration only for
+\(c=y\), proving the induction assertion. The empty case \(P(1,1)=0\) is included.
+
+To check \(D^2=0\) it suffices by cofreeness to kill its projection
+\[
+ F(v,b)=\sum_{a\otimes c\text{ in }\Delta b}P(P(v,a),c).
+\]
+This vanishes whenever \(b\) has a bit no later than the first letter of \(v\),
+including \(v=1,b\ne1\), by the defining recursion applied to the first bit of \(b\).
+Also \(F(1,1)=0\). For the remaining case \(v=e_yu\), project \(D^3(u\otimes yb)\) in
+two ways. In \(D^2D\), the top-filtration term of \(D(u\otimes yb)\) obtained by
+removing \(y\) is \(v\otimes b\). Every other top-filtration term leaves \(y\) in the
+last factor and so gives zero under \(F\). Lower terms give zero by induction on
+total filtration. In \(DD^2\) the projection is a sum of \(P(F(u,a),c)\) over
+\(\Delta(yb)\). Terms with \(c\ne1\) vanish by the same induction and \(F(u,yb)=0\)
+is already known. Thus \(F(v,b)=0\).
+
+In the associated graded complex each cofree coefficient monomial is a product of
+distinct bits and the leading differential moves one bit at a time to the
+corresponding letter of \(V\). At fixed counts of all indices across the two factors
+this is a tensor product of two-term isomorphisms, one for each positive count. It is
+contractible for any positive count, while the all-zero case is accounted for by the
+augmentation. The filtration is finite at each internal degree. A cocycle can
+therefore be made a boundary by killing successive leading terms. This proves
+exactness. The terms are injective since maps into a cofree comodule correspond to
+maps of underlying graded vector spaces into its cogenerators. We may thus compute
+Ext by the primitive complex \((V,d)\).
+
+For a primitive \(b=\xi_1^{2^j}\), multiplication by \(h_j\) on a cocycle \(v\) is
+represented by \(P(v,b)\). Indeed for the two-cell right comodule with coaction
+\(u_0\mapsto u_0\otimes1\), \(u_1\mapsto u_1\otimes1+u_0\otimes b\), extend the
+cocycle map on \(u_0\) by sending \(u_1\) to \(v\otimes b\), using the same overall
+degree shift. Its differential on \(u_1\) is \(P(v,b)\otimes1\). This computes the
+connecting map, namely splicing with the indicated extension. Hence multiplication
+increases \(m\) by at most one and at the leading level inserts \(e_{1,j}\). For a
+product solely of these primitive letters there is no correction. This follows by
+induction from the recursion, since the coproducts have only primitive terms.
+The full elimination below proves the claimed group vanishings and
+gives the following dimensions and filtrations.
+\[
+ \begin{array}{c|ccc}
+ (n,s)&(76,6)&(205,5)&(207,7)\\ \hline
+ \dim E(n,s)&1&1&1\\
+ m\text{ of the generator}&22&9&15
+ \end{array}
+\]
+Thus \(h_1^2 E(205,5)\) has \(m\le 11\), whereas every nonzero class in \(E(207,7)\)
+has \(m=15\).
+
+\paragraph{Finite elimination}
+
+The file \texttt{check.cpp} computes the differential above. Its recursive operation
+\texttt{theta(v,x,drop)} extracts the component of \(P(v,x)\) of exactly the
+specified filtration drop. All drops have parity \(p(x)-1\), since each bit and
+letter has odd filtration. They are at least \(|p(x)-1|\). To see the latter bound
+when \(p(x)>0\), let \(l\) be the number of nontrivial splits and \(c\) the total
+number of carries in a term of \(\Delta(yx)\). The coproduct costs at least \(l+c\)
+and the output count across the two factors is \(p(x)+1+l-c\). The two recursive
+calls thus cost at least \(p(x)-1+l-c\) together, by induction, with outer
+calls of unchanged filtration covered directly by the base case. The empty case
+follows from parity and nonnegativity. The loops over the component drops use these
+bounds, distributing the remaining drop between the inner and outer calls.
+
+For fixed internal degree and cohomological degrees through a last source degree
+\(S\), the program performs ordinary filtered elimination over \(k\). For
+completeness the following describes its invariant.
+
+\begin{itemize}
+\item The image rows of \texttt{bd[s]} are independent leading homogeneous terms of
+boundaries in degree \(s\). Their witnesses are cochains whose differentials have
+those leading terms.
+\item The list \texttt{survive[s]} consists of representatives, with corrections at
+lower filtration retained, for a homogeneous basis on the current page. Their leading
+terms are independent modulo the recorded boundary rows. Before processing a drop
+\(r\), all components of smaller drop relative to each representative's leading
+filtration have been killed.
+\item The first step uses drop 1. When scanning the next degree it omits monomials at
+pivot positions of the incoming rows. Indeed these positions span a complement to the
+unpivoted coordinates, and the incoming leading terms are cycles for the first
+differential.
+\item For a source with leading filtration \(j\), the next step reads the component
+of its differential in filtration \(j-r\), for \(r=3,5,\dots\). It reduces this
+component by the recorded image rows and adds the corresponding witnesses to the
+source. Earlier-drop pivots involve lower source filtrations, so their additions do
+not alter the current leading terms. Pivots of this same drop perform ordinary
+elimination among the current sources at filtration \(j\). A new pivot is recorded
+with its witness. A zero row produces a corrected representative of a kernel class,
+now ready for the next drop. Quotienting the leading terms of these kernel classes by
+all recorded incoming rows and retaining a basis gives the next list. This is
+legitimate since \(D^2=0\), so new leading boundaries are represented by actual
+cycles. Processing cohomological degrees in increasing order makes the incoming rows
+available before the quotient is taken.
+\end{itemize}
+
+These assertions prove by induction the usual filtered-complex page calculation. When
+no later drop is possible, the rows span all leading boundaries in the range sought,
+and full surviving lists give the associated graded cohomology. A degree \(s\)
+monomial always has \(m\ge s\), giving the stopping test. To decide just the product
+at \(m=26\), the program discards differential outputs below 26 and sources that can
+no longer contribute at or above 26. This is equivalent for the leading-boundary test
+to quotienting out terms below 26. A representative too low to contribute at the
+current drop cannot contribute at any later drop.
+
+\paragraph{Individual tests.}
+For a product of the \(h_j\) alone we test the monomial at the
+minimum filtration \(s\), so a zero remainder really is a boundary.
+In particular this proves \(h_5^4=0\), since there are no terms below
+filtration four in degree four. For \(h_1 E(78,7)\) we obtain
+filtrations \(7,19\) in the source and \(20,24\) in \(E(79,8)\).
+For each source representative of filtration \(j\), multiply its
+leading part by \(e_{1,1}\). The result reduces to zero against
+the leading boundaries at filtration \(j+1\). The class therefore
+has filtration strictly less than 20 and vanishes.
+
+For products involving \(d_0,g,f_1\), the function \texttt{multiply}
+computes the entire \(P(v,b)\) for each primitive factor. We check
+closedness. Whenever the leading part is a leading boundary,
+\texttt{class\_filtration} subtracts the full differential of its
+witness and continues at strictly smaller filtration. The result
+is either zero or a representative whose leading part cannot be hit.
+The groups of \(d_0\) and \(g\) each have one generator of filtration
+12. The group \(E(40,4)\) has dimension two, with a generator of
+filtration 12 and a nonzero class \(h_1^2h_3h_5\) of filtration four.
+The algorithm tests both choices of \(f_1\) outside the latter span.
+The final filtrations of \(d_0 h_6^2,h_1 d_0 h_6^2,h_1h_8g,h_1f_1h_7\)
+are respectively \(14,15,14,10\).
+
+For \(h_1^3h_7 x\), take an actual cocycle for the one-dimensional group at
+\((76,6)\), verify \(d x=0\), and multiply its terms of maximal filtration 22 by
+\(e_{1,1}^3 e_{1,7}\). This gives the component of filtration 26 of a cocycle in
+\((206,10)\). Testing it against the leading boundaries from \(s=9,t=216\) leaves a
+nonzero remainder. The last possible sources after drop 7 have filtrations 41 and 45,
+so it suffices to test through drop 19. No outgoing calculation on a degree-10
+cochain is needed, because the product of cocycles is a cocycle.
+
+All indices used are finite. Internal degrees do not exceed 292. A bit with \(i+j>9\)
+has degree at least 512. The 45 indices with \(1\le i,\ 0\le j,\ i+j\le9\) fit in a
+64-bit bitset. The largest polynomial length produced is ten, which fits in ten
+six-bit slots. The requested drops are bounded by \(10\cdot17<256\). The cache stores the full key, so
+collisions and eviction affect only the running time. Monomial enumeration uses only
+nonincreasing degree choices (breaking ties by index), rejects a partial list when
+the remaining sum is too small or too large, and takes all lists of the requested
+length and sum. Every vector addition is symmetric difference. There is no
+randomness, floating-point calculation or external Ext input.
+
+
+To reproduce, run \texttt{make test} in \texttt{check/ext} with a C++20
+compiler. The assertions include two negative tests. Deleting a term of
+the chosen $x$ with nonzero differential must give a noncycle. A genuine
+leading boundary at filtration 26 must reduce to zero.
+\end{proof}
+
+\paragraph{Reproducing the calculations.}
+On little-endian x86-64 Linux with Python 3.12, GCC 13, OpenMP
+and assertions enabled, the command \texttt{python3 -B check/run.py}
+at the repository root uses a fresh temporary directory,
+checks the partition of the 81 even dimensions, compiles the programs
+and compares the 76-line mod-two transcript with
+\texttt{check/ext/expected.txt}. At three, \texttt{law.py} generates
+24 polynomials, \texttt{res} and \texttt{smith} produce the
+cohomology and 9,859 action columns, and \texttt{convert.py}
+repackages them for the product and rank tests. The 12 identities
+in \texttt{rank284.txt} use 207 distinct Leibniz equations.
+Two clean runs on Ubuntu 24.04 gave the following raw outputs.
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrl@{}}
+Output&Bytes&SHA-256\\\hline
+mod-two output&1962&\texttt{c32754c4f72be4ff83aa012d40e3061b495fd1f73e48a3f076aa255709c80b19}\\
+\texttt{law.dat}&110321&\texttt{5db1bec5b809421d376813621eb1673ca7d84ba970a273ba6da257d1dd133d53}\\
+\texttt{coh.dat}&262194&\texttt{fddd8056a261d8db61ab7aa4fd8f5a94b799faa938e5a400d1121edccfc8f3d9}\\
+\texttt{fast.json}&339331&\texttt{7c7f8afc741317dbf346c925b517f7f37658800519eb231d0dfaf7a5cdfbd67a}
+\end{tabular}
+\end{center}
+The digests identify the data. The proofs use the recomputed entries
+and identities. Both runs gave the same certificate check.
+\begin{center}
+\small\ttfamily All 12 d5 coordinates verified with 207 Leibniz equations.
+\end{center}
+
+\small\raggedright
+\small
+\begin{thebibliography}{WangSlides}
+\setlength{\itemsep}{2.2pt}
+\setlength{\parsep}{0pt}
+
+\bibitem[BG]{BG} I. Bobkova and P. G. Goerss.
+\href{https://doi.org/10.1112/topo.12076}{Topological resolutions in \(K(2)\)-local homotopy theory at the prime 2}.
+\emph{J. Topol.} \textbf{11} (2018), 917--956.
+
+\bibitem[BHHM]{BHHM}
+M. Behrens, M. Hill, M. J. Hopkins and M. Mahowald.
+\href{https://doi.org/10.1112/jlms.12301}{Detecting exotic spheres in low dimensions using $\coker J$}.
+\emph{J. London Math. Soc.} \textbf{101} (2020), 1173--1218.
+
+\bibitem[BHS]{BHS}
+R.~Burklund, J.~Hahn and A.~Senger,
+\href{https://doi.org/10.4310/ACTA.2023.v231.n2.a1}{On the boundaries of highly connected, almost closed manifolds},
+\emph{Acta Math.} \textbf{231} (2023), 205--344.
+
+\bibitem[BMQ]{BMQ} M. Behrens, M. Mahowald and J. D. Quigley.
+\href{https://doi.org/10.2140/gt.2023.27.2763}{The 2-primary Hurewicz image of tmf}.
+\emph{Geom. Topol.} \textbf{27} (2023), 2763--2831.
+
+\bibitem[BOSS]{BOSS} M. Behrens, K. Ormsby, N. Stapleton and V. Stojanoska.
+\href{https://doi.org/10.1112/topo.12094}{On the ring of cooperations for 2-primary connective topological modular forms}.
+\emph{J. Topol.} \textbf{12} (2019), 577--657.
+
+\bibitem[BMMS]{BMMS}
+R. R. Bruner, J. P. May, J. E. McClure and M. Steinberger.
+\emph{$H_\infty$ Ring Spectra and their Applications}.
+Lecture Notes in Math. \textbf{1176}, Springer, 1986.
+\href{https://doi.org/10.1007/BFb0075409}{Chapter IV by Bruner, pp.~88--128}.
+
+\bibitem[BS]{BS}
+E. Belmont and K. Shimomura.
+\href{https://doi.org/10.2140/agt.2023.23.4349}{Beta families arising from a $v_2^9$ self-map on $S/(3,v_1^8)$}.
+\emph{Algebr. Geom. Topol.} \textbf{23} (2023), 4349--4378.
+
+\bibitem[BX]{BX}
+R.~Burklund and Z.~Xu,
+\href{https://doi.org/10.1007/s00222-024-01298-6}{The Adams differentials on the classes \(h_j^3\)},
+\emph{Invent. Math.} \textbf{239} (2025), 1--77.
+
+\bibitem[Bou]{Bou}
+A.~K.~Bousfield,
+\href{https://doi.org/10.1016/0040-9383(79)90018-1}{The localization of spectra with respect to homology},
+\emph{Topology} \textbf{18} (1979), 257--281.
+
+\bibitem[BuS]{BuS} R. Burklund and A. Senger.
+\href{https://doi.org/10.2140/gt.2024.28.4257}{On the high-dimensional geography problem}.
+\emph{Geom. Topol.} \textbf{28} (2024), 4257--4293.
+
+\bibitem[CD]{CD}
+C. Carrick and J. M. Davies.
+\href{https://doi.org/10.1016/j.aim.2026.111183}{Nonvanishing of products in $v_2$-periodic families at the prime 3}.
+\emph{Adv. Math.} \textbf{502} (2026), 111183.
+
+\bibitem[CDpre]{CDpre}
+C. Carrick and J. M. Davies.
+On periodic families in the stable stems of height two.
+\href{https://arxiv.org/abs/2506.20507v3}{arXiv:2506.20507v3}.
+
+\bibitem[HHR]{HHR}
+M. A. Hill, M. J. Hopkins and D. C. Ravenel.
+\href{https://annals.math.princeton.edu/2016/184-1/p01}{On the nonexistence of elements of Kervaire invariant one}.
+\emph{Ann. of Math.} \textbf{184} (2016), 1--262.
+
+\bibitem[HKX]{HKX}
+Y. Hou, H. J. Kong and Z. Xu.
+Exotic smooth structures on complex projective spaces.
+\href{https://arxiv.org/abs/2611.08406v1}{arXiv:2611.08406v1}.
+
+\bibitem[IWX]{IWX}
+D.~C.~Isaksen, G.~Wang and Z.~Xu,
+\href{https://doi.org/10.1007/s10240-023-00139-1}{Stable homotopy groups of spheres: from dimension 0 to 90},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{137} (2023),
+107--243.
+
+\bibitem[IWXdata]{IWXdata}
+D.~C.~Isaksen, G.~Wang and Z.~Xu,
+\href{https://doi.org/10.5281/zenodo.6987157}{Classical and C-motivic Adams charts, version 1},
+12 August 2022, the data accompanying \cite{IWX}, reference 33.
+
+\bibitem[MNN]{MNN} A. Mathew, N. Naumann and J. Noel.
+\href{https://doi.org/10.1016/j.aim.2016.09.027}{Nilpotence and descent in equivariant stable homotopy theory}.
+\emph{Adv. Math.} \textbf{305} (2017), 994--1084.
+
+\bibitem[Mah79]{Mah79}
+M. Mahowald. \href{https://doi.org/10.1007/BFb0088076}{Some homotopy classes generated by $\eta_j$}.
+In \emph{Algebraic Topology, Aarhus 1978}, Lecture Notes in Math. \textbf{763},
+Springer, 1979, 23--37.
+
+\bibitem[Mat]{Mat}
+A. Mathew. \href{https://doi.org/10.4310/HHA.2016.v18.n2.a1}{The homology of $\tmf$}.
+\emph{Homology Homotopy Appl.} \textbf{18} (2016), no.~2, 1--29.
+
+\bibitem[Milnor]{Milnor}
+J. Milnor. \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Milnor-A.pdf}{The Steenrod algebra and its dual}.
+\emph{Ann. of Math.} \textbf{67} (1958), 150--171.
+
+\bibitem[R]{R}
+D. C. Ravenel.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/mybooks/ravenel.pdf}{\emph{Complex Cobordism and Stable Homotopy Groups of Spheres}}.
+\href{https://doi.org/10.1090/chel/347}{Second edition, AMS Chelsea, 2003}.
+Page numbers refer to the author's revision uploaded April 29, 2026.
+
+\bibitem[WangSlides]{WangSlides}
+G. Wang. \href{https://iwoat.github.io/2025/slides/Wang.pdf}{The last Kervaire invariant}.
+IWoAT conference slides, 2025.
+
+\bibitem[Xu62]{Xu62}
+Z.~Xu,
+\href{https://doi.org/10.2140/gt.2016.20.1611}{The strong Kervaire invariant problem in dimension 62},
+\emph{Geom. Topol.} \textbf{20} (2016), 1611--1624.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,55 @@
+# Exotic spheres in dimensions 204, 216 and 284
+
+**[Read the paper (PDF)](manuscript.pdf)** · [LaTeX source](manuscript.tex) · [Reproduction](#reproduce-the-calculations) · [Contributions](#contributions)
+
+## Smooth Poincaré through dimension 300
+
+The smooth Poincaré conjecture asks whether every closed smooth $n$-manifold homotopy equivalent to $S^n$ is diffeomorphic to $S^n$.
+
+For **1 ≤ n ≤ 300**, the conjecture holds exactly in dimensions **1, 2, 3, 5, 6, 12, 56 and 61**. It fails in **4, 7–11, 13–55, 57–60 and 62–300**. Each of these 292 dimensions admits an *exotic sphere*, a smooth manifold homeomorphic but not diffeomorphic to the standard sphere.
+
+| Dimension | Smooth Poincaré | Source |
+| --- | --- | --- |
+| 0 | Holds | A homotopy 0-sphere consists of two points. |
+| 1–2 | Holds | Classification of smooth curves and surfaces. |
+| 3 | Holds | Perelman’s theorem, [Morgan and Tian, Corollary 0.2(a)](https://arxiv.org/pdf/math/0607607#page=9). |
+| 4 | **Fails** | **Lean-formalized** by [OpenAI](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Yamabe/ExoticSphere.lean#L39-L41) and independently by [Levent Alpöge using Claude at Anthropic](https://github.com/manolesc/ExoticFourSphere/blob/5845c7a2c1838138f1b73a862cb7225736977f77/ExoticFourSphere.lean#L7-L12). [Andrew Sutherland verified both proofs](https://math.mit.edu/~drew/exotic4sphere/). |
+| 5–139 | Holds only in 5, 6, 12, 56 and 61 | Earlier results summarized by [Behrens, Mahowald and Quigley](https://arxiv.org/pdf/2011.08956#page=5). |
+| 140–300 | Fails throughout | [Theorem 2 of this paper](manuscript.tex#L88-L91). |
+
+## Three constructions in this paper
+
+Each argument constructs a stable homotopy class and applies the [Kervaire–Milnor criterion](manuscript.tex#L124) to show that the group of homotopy spheres $\Theta_n$ is nonzero at the indicated prime.
+
+| Dimension | Prime | Argument |
+| ---: | ---: | --- |
+| [204](manuscript.tex#L189) | 2 | Retaining the bottom cell in a quadratic construction gives a class in Adams filtration eight. |
+| [216](manuscript.tex#L1059) | 3 | Two classes in stems 106 and 110 multiply to a nonzero class in stem 216. |
+| [284](manuscript.tex#L1300) | 3 | Constraints on the Adams–Novikov differential $d_5$ show that multiplying a class in stem 281 by $\alpha_1$ gives a nonzero class in stem 284. |
+
+[Section 9](manuscript.tex#L1809) combines these constructions with additional calculations and published results to cover all 161 dimensions from 140 through 300.
+
+## Reproduce the calculations
+
+Use x86-64 Linux with Python 3.12, GCC 13 with OpenMP, ReportLab, TeX Live, Latin Modern and Poppler. The [Dockerfile](audit/Dockerfile) lists the Ubuntu 24.04 packages. Leave assertions enabled and allow several GiB of temporary space. Once the dependencies are installed, the following commands run offline from the repository root.
+
+```sh
+out=$(mktemp -d)
+python3 -B build.py manuscript.tex "$out/manuscript.pdf"
+python3 -B audit/compare.py manuscript.pdf "$out/manuscript.pdf"
+CHECK_THREADS=2 python3 -B check/run.py
+```
+
+The first two commands rebuild the paper and compare the normalized text of each PDF page. The last checks the dimension count, reproduces the calculations at 2 and 3, and verifies the results against the supplied transcripts, hashes and certificates. A successful run ends with `Both calculations reproduced` and the elapsed time.
+
+For a container run, [the check script](audit/check.sh) expects this tree mounted read-only at both `/candidate` and `/trusted`, with an empty writable directory at `/work`. Run it with `bash /trusted/audit/check.sh` from `/work`.
+
+## Authorship and review of this paper
+
+OpenAI Codex wrote the manuscript and the computation code. The manuscript and computation files here are identical to those reviewed in the original project under [Protocol B](https://github.com/elliotglazer/protocols/blob/9d4be56ed4955ad66a82db6ed1acdbaf4f4144cb/Protocol_B.md). OpenAI’s `gpt-6.3-astra` (same family) and Anthropic’s `claude-fable-5-2` (outside family) both accepted all 18 proof units and the argument as a whole. This informal AI review does not constitute human peer review or formal verification.
+
+## Contributions
+
+We welcome improvements, corrections and independent checks by issue or pull request. We read submissions by hand for now. Automated review by two model families is in development and is inactive here. We can’t promise a review date or a paid review.
+
+For a correction, point to the exact passage or calculation and explain what fails. For a new result, state the claim precisely and give a complete proof. Include the code, inputs and instructions needed to replay any computations. Cite the published results you rely on with theorem or page numbers, and identify earlier announcements and preprints about the same case. We credit those results and claim no priority over them. Please say whether and how you used AI.

@@ -1,0 +1,76 @@
+Product at (144,4) nonzero m=4
+Product at (158,4) nonzero m=4
+Product at (160,4) nonzero m=4
+Product at (192,6) nonzero m=6
+Product at (256,2) nonzero m=2
+Product at (264,4) nonzero m=4
+Product at (288,4) nonzero m=4
+E(145,1) zero
+E(145,2) zero
+E(159,1) zero
+E(159,2) zero
+E(161,1) zero
+E(161,2) zero
+E(265,1) zero
+E(265,2) zero
+E(289,1) zero
+E(289,2) zero
+E(169,1) zero
+E(169,2) zero
+E(169,3) zero
+E(169,4) zero
+E(193,1) zero
+E(193,2) zero
+E(193,3) zero
+E(193,4) zero
+E(277,1) zero
+E(277,2) zero
+E(277,3) zero
+E(277,4) zero
+E(20,4) dim 1 m=12
+Product at (276,6) nonzero m=14
+Product at (40,4) nonzero m=4
+Product at (168,6) nonzero m=10
+Product at (168,6) nonzero m=10
+E(14,4) dim 1 m=12
+Product at (140,6) nonzero m=14
+Product at (141,7) nonzero m=15
+E(141,1) zero
+E(141,2) zero
+E(141,3) dim 1 m=3
+E(141,4) dim 1 m=4
+E(142,5) dim 1 m=5
+Product at (141,3) nonzero m=3
+Product at (141,4) nonzero m=4
+Product at (142,5) nonzero m=5
+Product at (142,4) zero
+Product at (14,4) zero
+Product at (141,3) zero
+E(205,1) zero
+E(205,2) zero
+E(205,3) zero
+E(205,4) zero
+E(205,5) dim 1 m=9
+E(205,6) zero
+E(207,7) dim 1 m=15
+E(207,8) zero
+E(124,4) zero
+E(125,3) zero
+E(80,1) zero
+E(80,2) zero
+E(80,3) zero
+E(3,2) dim 1 m=2
+h1 E(78,7) zero by filtrations (7,19) -> (20,24)
+h0 h5^2 and h0 h6^2 nonzero, h5^4 zero
+E(76,6) dim 1 m=22
+Possible source filtrations for drop 3 29(78) 33(60) 37(78) 41(28) 45(92) 49(15) 53(13) 57(11) 61(6) 65(4)
+Possible source filtrations for drop 5 33(1) 37(1) 41(2) 45(4) 49(1) 57(1) 65(1)
+Possible source filtrations for drop 7 33(1) 37(1) 41(2) 45(4) 49(1) 57(1) 65(1)
+Possible source filtrations for drop 9 41(2) 45(1)
+Possible source filtrations for drop 11 41(2) 45(1)
+Possible source filtrations for drop 13 41(2) 45(1)
+Possible source filtrations for drop 15 41(2) 45(1)
+Possible source filtrations for drop 17 45(1)
+Possible source filtrations for drop 19 45(1)
+h1^3 h7 x nonzero at (206,10) m=26
+Rejected a corrupted cycle and a boundary.

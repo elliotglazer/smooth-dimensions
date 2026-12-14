@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+*.aux
+*.out
+/pages/
+/check/ext/check
