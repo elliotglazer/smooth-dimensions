@@ -2,11 +2,11 @@
 
 **[Read the paper (PDF)](manuscript.pdf)** · [LaTeX source](manuscript.tex) · [Reproduction](#reproduce-the-calculations) · [Contributions](#contributions)
 
-## Smooth Poincaré through dimension 300
+## Smooth Poincaré through dimension 331
 
 The smooth Poincaré conjecture asks whether every closed smooth $n$-manifold homotopy equivalent to $S^n$ is diffeomorphic to $S^n$.
 
-For **1 ≤ n ≤ 300**, the conjecture holds exactly in dimensions **1, 2, 3, 5, 6, 12, 56 and 61**. It fails in **4, 7–11, 13–55, 57–60 and 62–300**. Each of these 292 dimensions admits an *exotic sphere*, a smooth manifold homeomorphic but not diffeomorphic to the standard sphere.
+For **1 ≤ n ≤ 331**, the conjecture holds exactly in dimensions **1, 2, 3, 5, 6, 12, 56 and 61**. It fails in **4, 7–11, 13–55, 57–60 and 62–331**. Each of these 323 dimensions admits an *exotic sphere*, a smooth manifold homeomorphic but not diffeomorphic to the standard sphere.
 
 | Dimension | Smooth Poincaré | Source |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ For **1 ≤ n ≤ 300**, the conjecture holds exactly in dimensions **1, 2, 3, 5
 | 4 | **Fails** | **Lean-formalized** by [OpenAI](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Yamabe/ExoticSphere.lean#L39-L41) and independently by [Levent Alpöge using Claude at Anthropic](https://github.com/manolesc/ExoticFourSphere/blob/5845c7a2c1838138f1b73a862cb7225736977f77/ExoticFourSphere.lean#L7-L12). [Andrew Sutherland verified both proofs](https://math.mit.edu/~drew/exotic4sphere/). |
 | 5–139 | Holds only in 5, 6, 12, 56 and 61 | Earlier results summarized by [Behrens, Mahowald and Quigley](https://arxiv.org/pdf/2011.08956#page=5). |
 | 140–300 | Fails throughout | [Theorem 2 of this paper](manuscript.tex#L88-L91). |
+| 301–331 | Fails throughout | Published results, summarized here and not part of the reviewed paper. Odd dimensions: [Wang and Xu](https://annals.math.princeton.edu/2017/186-2/p03). Even dimensions 302, 306, 308, 310, 314, 316, 320, 322, 328 and 330: [Behrens, Mahowald and Quigley, Corollary 1.5](https://doi.org/10.2140/gt.2023.27.2763). 304 and 326: 5-primary classes $\beta_1^8$ and $\beta_7$ in [Ravenel, Table A3.5](https://www.sas.rochester.edu/mth/sites/doug-ravenel/mybooks/ravenel.pdf#page=394). 318 and 324: 3-primary products in [Carrick and Davies, Theorem A](https://doi.org/10.1016/j.aim.2026.111183). 312: the 2-primary product $\eta\rho_7\eta_8$ of classes of Mahowald, nonzero modulo the image of $J$ by a filtration comparison. |
 
 ## Three constructions in this paper
 
@@ -50,7 +51,7 @@ OpenAI Codex wrote the manuscript and the computation code. The manuscript and c
 
 ## Contributions
 
-The main goal of this repository is to push the frontier: to settle the smooth Poincaré conjecture in dimensions where it is still open. Above 300, our survey of the literature through dimension 1000 (as of 14 December 2026) found no valid proof and no specific unchallenged claim in these 19 dimensions: **332, 350, 358, 388, 408, 428, 480, 510, 564, 580, 708, 734, 772, 792, 852, 864, 908, 960 and 996**. A further 13 have only a preprint (366, 432, 504, 888, 912, 936, 944) or an announcement (448, 496, 638, 784, 798, 880), and a complete written proof of any of those is also welcome, with credit to the earlier work. For 480, 864 and 960, a 1981 theorem of Mahowald ([Theorem 1.5](https://doi.org/10.1007/BF01162070)) would suggest classes in every positive multiple of 48, but its construction relies on self-maps whose stated period was later corrected, so we have not counted it as a proof. If we have missed a result, please tell us.
+The main goal of this repository is to push the frontier: to settle the smooth Poincaré conjecture in dimensions where it is still open. **The first open dimension is 332.** Above 331, our survey of the literature through dimension 1000 (as of 14 December 2026) found no valid proof and no specific unchallenged claim in these 19 dimensions: **332, 350, 358, 388, 408, 428, 480, 510, 564, 580, 708, 734, 772, 792, 852, 864, 908, 960 and 996**. A further 13 have only a preprint (366, 432, 504, 888, 912, 936, 944) or an announcement (448, 496, 638, 784, 798, 880), and a complete written proof of any of those is also welcome, with credit to the earlier work. For 480, 864 and 960, a 1981 theorem of Mahowald ([Theorem 1.5](https://doi.org/10.1007/BF01162070)) would suggest classes in every positive multiple of 48, but its construction relies on self-maps whose stated period was later corrected, so we have not counted it as a proof. If we have missed a result, please tell us.
 
 We also welcome improvements, corrections and independent checks by issue or pull request. We read submissions by hand for now. Automated review by two model families is in development and is inactive here. We can’t promise a review date or a paid review.
 
