@@ -53,3 +53,7 @@ OpenAI Codex wrote the manuscript and the computation code. The manuscript and c
 We welcome improvements, corrections and independent checks by issue or pull request. We read submissions by hand for now. Automated review by two model families is in development and is inactive here. We can’t promise a review date or a paid review.
 
 For a correction, point to the exact passage or calculation and explain what fails. For a new result, state the claim precisely and give a complete proof. Include the code, inputs and instructions needed to replay any computations. Cite the published results you rely on with theorem or page numbers, and identify earlier announcements and preprints about the same case. We credit those results and claim no priority over them. Please say whether and how you used AI.
+
+## Licence
+
+The paper ([manuscript.tex](manuscript.tex), [manuscript.pdf](manuscript.pdf)) and this README are licensed under [Creative Commons Attribution 4.0 International](LICENSE-CC-BY-4.0). The code and computational data ([build.py](build.py), [audit/](audit), [check/](check)) are licensed under the [MIT License](LICENSE). Contributions are accepted under the same terms.
